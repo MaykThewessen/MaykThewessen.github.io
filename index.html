@@ -3,40 +3,70 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mayk Thewessen — energy markets, power electronics, renewables</title>
-  <meta name="description" content="Mayk Thewessen — time-series simulation and forecasting for the energy transition. Electricity markets, BESS, V2G, power electronics, renewables modelling. Netherlands." />
+  <title>Mayk Thewessen | Energy markets, power electronics, renewables</title>
+  <meta name="description" content="Mayk Thewessen. Time-series simulation and forecasting for the energy transition. Electricity markets, BESS, V2G, power electronics, renewables modelling. Netherlands." />
   <meta name="author" content="Mayk Thewessen" />
+  <link rel="canonical" href="https://maykthewessen.github.io/" />
 
   <meta property="og:title" content="Mayk Thewessen" />
   <meta property="og:description" content="Time-series simulation and forecasting for the energy transition. Electricity markets, batteries, V2G, flex industry." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maykthewessen.github.io/" />
   <meta property="og:image" content="https://maykthewessen.github.io/assets/img/mayk-thewessen-avatar.jpg" />
+  <meta property="og:site_name" content="Mayk Thewessen" />
+  <meta name="twitter:card" content="summary" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%A1</text></svg>" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mayk Thewessen",
+    "url": "https://maykthewessen.github.io/",
+    "image": "https://maykthewessen.github.io/assets/img/mayk-thewessen-avatar.jpg",
+    "sameAs": [
+      "https://github.com/MaykThewessen",
+      "https://www.linkedin.com/in/maykthewessen/",
+      "https://x.com/Mayk_12",
+      "https://www.flickr.com/photos/61742418@N02",
+      "https://scholar.google.com/citations?user=07iloVQAAAAJ"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Birdview Energy",
+      "url": "https://birdviewenergy.ai"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Technische Universiteit Eindhoven"
+    }
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <nav class="topnav" aria-label="Primary">
     <a href="/" class="nav-name">Mayk Thewessen</a>
-    <a href="/" class="current">Energy &amp; markets</a>
+    <a href="/" aria-current="page">Energy &amp; markets</a>
     <a href="/power-electronics.html">Power electronics</a>
     <a href="/renewables.html">Renewables</a>
     <a href="/photography.html">Photography</a>
   </nav>
-  <main>
+  <main id="main">
 
     <header class="intro">
       <div class="intro-row">
         <img class="avatar"
              src="assets/img/mayk-thewessen-avatar.jpg"
              alt="Portrait of Mayk Thewessen"
-             width="140" height="140" />
+             width="120" height="120" />
         <div class="intro-text">
           <h1>Mayk Thewessen</h1>
           <p class="tagline">
             Time-series simulation and forecasting for the energy transition.
-            Electricity markets, batteries, V2G, flex industry — based in the
+            Electricity markets, batteries, V2G, flex industry. Based in the
             Netherlands, working at
             <a href="https://birdviewenergy.ai">Birdview Energy</a> and
             independently via
@@ -60,7 +90,7 @@
         and grid power-flow studies. Most of it lives in Python on top of
         <a href="https://pypsa.org">PyPSA</a>,
         <a href="https://linopy.readthedocs.io">linopy</a>, and
-        <a href="https://highs.dev">HiGHS</a> — with a custom HiPO build for
+        <a href="https://highs.dev">HiGHS</a>, with a custom HiPO build for
         the heavier scenarios.
       </p>
       <p>
@@ -73,7 +103,7 @@
     <section class="domain markets">
       <h2>Electricity markets</h2>
       <p>
-        I trade the Dutch market across its full stack — from cleared
+        I trade the Dutch market across its full stack, from cleared
         day-ahead curves down to imbalance settlement at quarter-hour
         resolution. The work touches every product where a battery, V2G
         fleet, or flexible industrial load can earn revenue, plus the
@@ -132,7 +162,7 @@
     <section class="domain fleet">
       <h2>Generation fleet &amp; commodity fundamentals</h2>
       <p>
-        Forward power-curve modelling means knowing the fleet — every
+        Forward power-curve modelling means knowing the fleet: every
         CCGT and OCGT marginal cost, every renewables capacity factor,
         every retirement and new-build. Below: the technologies I track
         and the commodity benchmarks that drive marginal price across
@@ -191,7 +221,7 @@
       <h2>Renewables modelling</h2>
       <p>
         Hourly capacity factors built bottom-up from reanalysis weather
-        and panel/turbine specs — never trust a published CF, build it
+        and panel/turbine specs. Never trust a published CF. Build it
         yourself. Calibrated against
         <a href="https://www.ned.nl">Ned.nl</a> for NL solar and wind
         (the truth source) and ENTSO-E for the rest of Europe.
@@ -248,8 +278,8 @@
     <section class="domain forecast">
       <h2>Time-series &amp; forecasting</h2>
       <p>
-        Imbalance prices, intraday spreads, and renewables shortfalls —
-        short-horizon forecasting that has to run live, recalibrate
+        Imbalance prices, intraday spreads, and renewables shortfalls
+        need short-horizon forecasting that has to run live, recalibrate
         daily, and survive distribution shifts. Tree-based regressors do
         most of the work; deep models earn their keep on longer horizons
         and when the feature space is genuinely high-dimensional.
@@ -306,11 +336,11 @@
     <section class="domain optim">
       <h2>Optimisation &amp; energy systems</h2>
       <p>
-        Capacity expansion, dispatch, and BESS revenue stacking — all
+        Capacity expansion, dispatch, and BESS revenue stacking, all
         linear or mixed-integer, all on the open-source
         <a href="https://pypsa.org">PyPSA</a> stack. HiGHS with HiPO for
         the heavier scenarios; small upstream PRs back into linopy and
-        HiGHS when something blocks a real run.
+        PyPSA when something blocks a real run.
       </p>
       <div class="skill-grid">
 
@@ -421,7 +451,7 @@
     <section class="domain geo">
       <h2>Geo / GIS &amp; grid topology</h2>
       <p>
-        Grid models start from geometry — substation coordinates,
+        Grid models start from geometry: substation coordinates,
         transmission corridors, land cover, and the gemeente boundaries
         that determine connection rights. OpenStreetMap is the only
         open dataset that gets the Dutch HV network roughly right; the
@@ -465,7 +495,7 @@
     <section class="domain matlab">
       <h2>MATLAB &amp; Simulink</h2>
       <p>
-        The numerical legacy from TU/e and URE — power-electronics
+        The numerical legacy from TU/e and URE: power-electronics
         simulation, EV drivetrain modelling, and the original codebase
         of my MSc thesis. I still reach for it when Simscape Electrical
         is the right tool, or when a vendor reference model only ships
@@ -518,7 +548,7 @@
         <li>
           <span class="t-when">2014 – 2015</span>
           <span class="t-what">
-            <strong>University Racing Eindhoven (URE)</strong> — EV drivetrain design,
+            <strong>University Racing Eindhoven (URE)</strong>, EV drivetrain design,
             part-time alongside the bachelor.
           </span>
         </li>
@@ -526,34 +556,34 @@
           <span class="t-when">2017 – 2019</span>
           <span class="t-what">
             <strong>MSc Electrical Engineering</strong>, Technische Universiteit Eindhoven.
-            Master's thesis on day-ahead price formation in 2030 with high BESS &amp; V2G penetration —
+            Master's thesis on day-ahead price formation in 2030 with high BESS &amp; V2G penetration.
             <a href="https://github.com/MaykThewessen/V2G-Day-Ahead_2030">code</a> ·
-            <a href="https://scholar.google.com/citations?view_op=view_citation&hl=nl&user=07iloVQAAAAJ&citation_for_view=07iloVQAAAAJ:eQOLeE2rZwMC">scholar</a>.
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=nl&amp;user=07iloVQAAAAJ&amp;citation_for_view=07iloVQAAAAJ:eQOLeE2rZwMC">scholar</a>.
           </span>
         </li>
         <li>
           <span class="t-when">2017 – 2020</span>
           <span class="t-what">
-            <strong>Taylor Solar</strong> — CTO, leading PV DC/DC optimiser design.
+            <strong>Taylor Solar</strong>, CTO, leading PV DC/DC optimiser design.
           </span>
         </li>
         <li>
           <span class="t-when">2021 – 2023</span>
           <span class="t-what">
-            <strong>Lightyear</strong> — Research Scientist, day-ahead market pricing models for the solar EV.
+            <strong>Lightyear</strong>, Research Scientist, day-ahead market pricing models for the solar EV.
           </span>
         </li>
         <li>
           <span class="t-when">2023 – present</span>
           <span class="t-what">
-            <strong>Treehouse Energy</strong> — independent consulting on energy markets,
+            <strong>Treehouse Energy</strong>, independent consulting on energy markets,
             BESS, grid congestion, and hourly time-series simulation in Python.
           </span>
         </li>
         <li>
           <span class="t-when">present</span>
           <span class="t-what">
-            <strong>Birdview Energy</strong> — investment-grade BESS revenue &amp; grid-risk
+            <strong>Birdview Energy</strong>, investment-grade BESS revenue &amp; grid-risk
             analytics across NL / DE / BE.
           </span>
         </li>
@@ -563,13 +593,15 @@
     <section class="pipeline">
       <h2>How a BESS valuation comes together</h2>
       <p>
-        Most of my work flows through a pipeline like this — fundamentals
+        Most of my work flows through a pipeline like this. Fundamentals
         feed a forward curve, the curve plus asset specs feed a dispatch
         optimiser, and the optimiser produces a revenue stack across every
         market a battery can sit in.
       </p>
       <pre class="mermaid">
 flowchart LR
+    accTitle: How a BESS valuation comes together
+    accDescr: Fundamentals are calibrated into an hourly forward curve. The curve and the asset specs feed a dispatch optimiser, which produces a revenue stack across markets. Grid data feeds a congestion and curtailment analysis. The revenue stack and that analysis both feed an investment-grade report.
     A[Fundamentals<br/>fuels · weather · capacity] --> D[Calibrate]
     B[Asset specs<br/>MW · MWh · efficiency · degradation] --> E[Dispatch optimiser<br/>linopy + HiGHS]
     C[Grid data<br/>TenneT · JAO · zonal] --> F[Congestion &amp; curtailment]
@@ -587,7 +619,7 @@ flowchart LR
       <article class="project">
         <h3>Birdcurve</h3>
         <p>
-          Hourly forward power price curve for NL and neighbouring zones —
+          Hourly forward power price curve for NL and neighbouring zones,
           built from fundamentals (fuel forwards, capacity, renewables
           generation profiles) and calibrated against the cleared
           forward market. The curve I use to value BESS revenue across
@@ -598,7 +630,7 @@ flowchart LR
       <article class="project">
         <h3>BESSview</h3>
         <p>
-          Analytics and visualisation for battery energy storage — operational
+          Analytics and visualisation for battery energy storage: operational
           telemetry, dispatch traces, revenue attribution by market, and
           back-tests against alternative bidding strategies.
         </p>
@@ -607,7 +639,7 @@ flowchart LR
       <article class="project">
         <h3>NL grid power flow</h3>
         <p>
-          PyPSA-Eur–based model of the Dutch high-voltage network,
+          PyPSA-Eur-based model of the Dutch high-voltage network,
           calibrated against TenneT data and used to study congestion,
           curtailment risk, and connection-point capacity for new BESS and
           industrial load.
@@ -617,13 +649,15 @@ flowchart LR
       <article class="project">
         <h3>Upstream contributions</h3>
         <p>
-          Small but load-bearing PRs to the optimisation stack —
-          <a href="https://github.com/PyPSA/linopy">linopy</a> (warmstart,
-          benchmarks),
-          <a href="https://github.com/ERGO-Code/HiGHS">HiGHS</a> (HiPO build
-          path), and
-          <a href="https://github.com/PyPSA/pypsa-eur">PyPSA-Eur</a>. The
-          goal is the same: make the tools faster and less surprising for
+          Small but load-bearing PRs to the energy-modelling stack:
+          <a href="https://github.com/PyPSA/linopy">linopy</a> (netCDF round
+          trips, faster solution unpacking),
+          <a href="https://github.com/PyPSA/PyPSA">PyPSA</a> (phase shifters
+          in LOPF, seasonal line ratings),
+          <a href="https://github.com/PyPSA/powerplantmatching">powerplantmatching</a>
+          (pandas 3.0 support, source data fixes), and
+          <a href="https://github.com/PyPSA/atlite">atlite</a> (docs). The goal
+          is the same: make the tools faster and less surprising for
           everyone solving the same problems.
         </p>
       </article>
@@ -631,7 +665,7 @@ flowchart LR
 
     <section class="github">
       <h2>From my GitHub</h2>
-      <p>A handful of public repos — mostly Python, mostly energy data.</p>
+      <p>A handful of public repos, mostly Python, mostly energy data.</p>
       <div class="repo-grid">
 
         <a class="repo" href="https://github.com/MaykThewessen/V2G-Day-Ahead_2030">
@@ -654,7 +688,7 @@ flowchart LR
 
         <a class="repo" href="https://github.com/MaykThewessen/Solar-DA-value-EPEX---NED-api">
           <h3>Solar-DA-value-EPEX-NED</h3>
-          <p>Capture-price analysis for NL solar — EPEX day-ahead joined to Ned.nl generation profiles.</p>
+          <p>Capture-price analysis for NL solar, with EPEX day-ahead joined to Ned.nl generation profiles.</p>
           <span class="lang">HTML / Python</span>
         </a>
 
@@ -671,26 +705,26 @@ flowchart LR
         </a>
 
       </div>
-      <p class="more"><a href="https://github.com/MaykThewessen?tab=repositories">All 39 public repos →</a></p>
+      <p class="more"><a href="https://github.com/MaykThewessen?tab=repositories">All public repos →</a></p>
     </section>
 
     <section class="elsewhere">
       <h2>Elsewhere</h2>
       <ul class="links">
-        <li><a href="https://github.com/MaykThewessen">GitHub</a> — code, mostly Python and a lot of energy-system notebooks.</li>
-        <li><a href="https://www.linkedin.com/in/maykthewessen/">LinkedIn</a> — work history and longer-form posts.</li>
-        <li><a href="https://x.com/Mayk_12">X / Twitter</a> — short notes, mostly grid &amp; markets.</li>
-        <li><a href="https://www.flickr.com/photos/61742418@N02">Flickr · MaykThewessen</a> — photography archive.</li>
-        <li><a href="https://scholar.google.com/citations?user=07iloVQAAAAJ">Google Scholar</a> — publications.</li>
-        <li><a href="https://www.treehouseenergy.nl">www.TreehouseEnergy.nl</a> — independent consulting.</li>
+        <li><a href="https://github.com/MaykThewessen">GitHub</a>: code, mostly Python and a lot of energy-system notebooks.</li>
+        <li><a href="https://www.linkedin.com/in/maykthewessen/">LinkedIn</a>: work history and longer-form posts.</li>
+        <li><a href="https://x.com/Mayk_12">X / Twitter</a>: short notes, mostly grid &amp; markets.</li>
+        <li><a href="https://www.flickr.com/photos/61742418@N02">Flickr · MaykThewessen</a>: photography archive.</li>
+        <li><a href="https://scholar.google.com/citations?user=07iloVQAAAAJ">Google Scholar</a>: publications.</li>
+        <li><a href="https://www.treehouseenergy.nl">www.TreehouseEnergy.nl</a>: independent consulting.</li>
         <li><a href="mailto:mayk@treehouseenergy.nl">mayk@treehouseenergy.nl</a></li>
       </ul>
     </section>
 
     <footer>
       <p>
-        © Mayk Thewessen. Built as a single static page —
-        <a href="https://github.com/MaykThewessen/MaykThewessen.github.io">source on GitHub</a>.
+        © Mayk Thewessen. Built as a static site.
+        <a href="https://github.com/MaykThewessen/MaykThewessen.github.io">Source on GitHub</a>.
       </p>
     </footer>
 

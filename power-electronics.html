@@ -3,22 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mayk Thewessen — Power electronics</title>
-  <meta name="description" content="Power electronics work — high-frequency PV DC/DC converters and V2G on-board charger design. SiC / Si MOSFET, ZVS / ZCS, multi-layer PCB design." />
+  <title>Power electronics | Mayk Thewessen</title>
+  <meta name="description" content="Power electronics work: high-frequency PV DC/DC converters and V2G on-board charger design. SiC / Si MOSFET, ZVS / ZCS, multi-layer PCB design." />
   <meta name="author" content="Mayk Thewessen" />
+  <link rel="canonical" href="https://maykthewessen.github.io/power-electronics.html" />
+
+  <meta property="og:title" content="Power electronics | Mayk Thewessen" />
+  <meta property="og:description" content="Power electronics work: high-frequency PV DC/DC converters and V2G on-board charger design. SiC / Si MOSFET, ZVS / ZCS, multi-layer PCB design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maykthewessen.github.io/power-electronics.html" />
+  <meta property="og:image" content="https://maykthewessen.github.io/assets/img/mayk-thewessen-avatar.jpg" />
+  <meta property="og:site_name" content="Mayk Thewessen" />
+  <meta name="twitter:card" content="summary" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%A1</text></svg>" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <nav class="topnav" aria-label="Primary">
     <a href="/" class="nav-name">Mayk Thewessen</a>
     <a href="/">Energy &amp; markets</a>
-    <a href="/power-electronics.html" class="current">Power electronics</a>
+    <a href="/power-electronics.html" aria-current="page">Power electronics</a>
     <a href="/renewables.html">Renewables</a>
     <a href="/photography.html">Photography</a>
   </nav>
-  <main>
+  <main id="main">
 
     <header class="intro">
       <div class="intro-text">
@@ -28,7 +38,7 @@
           drivetrains. Schematic, magnetics, layout, firmware on 8-bit, and
           enough thermal modelling to keep the smoke inside the device.
           Background: BSc/MSc Electrical Engineering at TU/e, EV drivetrain
-          work at <a href="https://www.uracing.nl">University Racing
+          work at <a href="https://www.universityracing.nl/">University Racing
           Eindhoven</a>, optimiser design at Taylor Solar, and on-board
           charger research at Lightyear.
         </p>
@@ -36,35 +46,35 @@
     </header>
 
     <section class="project">
-      <h2>PV DC/DC optimiser — 350 kHz, 3×120 Wp</h2>
+      <h2>PV DC/DC optimiser, <span class="unit">350 kHz</span>, <span class="unit">3×120 Wp</span></h2>
       <p>
         A panel-level boost optimiser for residential PV: per-panel MPPT,
         three modules in series feeding a string inverter, designed to a
         BOM target of <strong>€3 per 100 Wp</strong>. The cost target was
-        the design constraint — every architectural choice, from switching
+        the design constraint. Every architectural choice, from switching
         topology to copper weight, was made against it.
       </p>
 
       <dl class="spec-grid">
-        <dt>Topology</dt><dd>Boost (per-panel MPPT)</dd>
-        <dt>Switching frequency</dt><dd>350 kHz</dd>
-        <dt>Input window</dt><dd>0 – 40 V, 0 – 20 A</dd>
-        <dt>Per-module power</dt><dd>3 × 120 Wp</dd>
-        <dt>Switch</dt><dd>Si MOSFET (cost-optimised, no SiC)</dd>
-        <dt>Controller</dt><dd>8-bit MCU, P&amp;O MPPT in firmware</dd>
-        <dt>PCB</dt><dd>4-layer FR4, 70 µm outer / 35 µm inner</dd>
-        <dt>Assembly</dt><dd>SMD only, single-side reflow</dd>
-        <dt>BOM target</dt><dd>€3 / 100 Wp</dd>
+        <div><dt>Topology</dt><dd>Boost (per-panel MPPT)</dd></div>
+        <div><dt>Switching frequency</dt><dd>350 kHz</dd></div>
+        <div><dt>Input window</dt><dd>0 – 40 V, 0 – 20 A</dd></div>
+        <div><dt>Per-module power</dt><dd>3 × 120 Wp</dd></div>
+        <div><dt>Switch</dt><dd>Si MOSFET (cost-optimised, no SiC)</dd></div>
+        <div><dt>Controller</dt><dd>8-bit MCU, P&amp;O MPPT in firmware</dd></div>
+        <div><dt>PCB</dt><dd>4-layer FR4, 70 µm outer / 35 µm inner</dd></div>
+        <div><dt>Assembly</dt><dd>SMD only, single-side reflow</dd></div>
+        <div><dt>BOM target</dt><dd>€3 / 100 Wp</dd></div>
       </dl>
 
       <p>
         At 350 kHz the inductor stays small enough for a low-profile
         ferrite drum and the Si switch stays inside its safe operating
-        area without going to GaN — both line items the cost ceiling
+        area without going to GaN, both line items the cost ceiling
         wouldn't tolerate. The 70 µm outer copper carries the 20 A input
         rail without a heavy heatsink; 35 µm inner planes give two clean
         return paths for the high-di/dt loop. P&amp;O MPPT runs on the
-        8-bit MCU at a few hundred Hz — fine for irradiance dynamics, and
+        8-bit MCU at a few hundred Hz, fine for irradiance dynamics and
         cheap.
       </p>
       <p>
@@ -77,25 +87,25 @@
     </section>
 
     <section class="project">
-      <h2>V2G on-board charger — 11 kW, 3-phase, ZVS / ZCS</h2>
+      <h2>V2G on-board charger, <span class="unit">11 kW</span>, 3-phase, ZVS / ZCS</h2>
       <p>
         Bidirectional on-board charger architecture for vehicle-to-grid:
         11 kW three-phase AC interface, soft-switched (zero-voltage and
         zero-current) to keep efficiency high enough for daily V2G cycling
         without thermal de-rating. The charger is the link that decides
         whether the EV can play in the day-ahead and balancing markets at
-        all — every percent of round-trip efficiency lost shows up
+        all. Every percent of round-trip efficiency lost shows up
         directly in revenue per cycle.
       </p>
 
       <dl class="spec-grid">
-        <dt>Power</dt><dd>11 kW (3-phase, bidirectional)</dd>
-        <dt>Topology</dt><dd>3-phase active rectifier + isolated DAB</dd>
-        <dt>Soft switching</dt><dd>ZVS on primary, ZCS on secondary</dd>
-        <dt>Switches</dt><dd>SiC MOSFETs (1200 V class)</dd>
-        <dt>Galvanic isolation</dt><dd>Medium-frequency transformer</dd>
-        <dt>Direction</dt><dd>G2V &amp; V2G, seamless transition</dd>
-        <dt>Use case</dt><dd>Day-ahead arbitrage, FCR, aFRR (light-vehicle aggregated)</dd>
+        <div><dt>Power</dt><dd>11 kW (3-phase, bidirectional)</dd></div>
+        <div><dt>Topology</dt><dd>3-phase active rectifier + isolated DAB</dd></div>
+        <div><dt>Soft switching</dt><dd>ZVS on primary, ZCS on secondary</dd></div>
+        <div><dt>Switches</dt><dd>SiC MOSFETs (1200 V class)</dd></div>
+        <div><dt>Galvanic isolation</dt><dd>Medium-frequency transformer</dd></div>
+        <div><dt>Direction</dt><dd>G2V &amp; V2G, seamless transition</dd></div>
+        <div><dt>Use case</dt><dd>Day-ahead arbitrage, FCR, aFRR (light-vehicle aggregated)</dd></div>
       </dl>
 
       <p>
@@ -109,15 +119,15 @@
       </p>
       <p>
         This sits next to my <a href="https://github.com/MaykThewessen/V2G-Day-Ahead_2030">
-        MSc thesis on day-ahead price formation in 2030 with V2G</a> —
-        the same hardware that makes V2G economically interesting only
+        MSc thesis on day-ahead price formation in 2030 with V2G</a>.
+        The same hardware that makes V2G economically interesting only
         works because you keep the charger thermally relaxed across
         millions of cycles. Hardware and market view, same problem.
       </p>
     </section>
 
     <section class="project">
-      <h2>EV drivetrain — University Racing Eindhoven</h2>
+      <h2>EV drivetrain, University Racing Eindhoven</h2>
       <p>
         Part-time during the BSc: drivetrain power electronics for the
         URE student-team electric formula car. Hands-on with motor

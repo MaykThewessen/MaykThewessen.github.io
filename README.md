@@ -2,14 +2,23 @@
 
 Source for my personal site at <https://maykthewessen.github.io/>.
 
-Single static page — `index.html` plus one CSS file. No build step. The
-`.nojekyll` file tells GitHub Pages to serve files as-is instead of running
-Jekyll.
+Static HTML, no build step. The `.nojekyll` file tells GitHub Pages to serve
+files as-is instead of running Jekyll.
+
+| File | Content |
+|---|---|
+| `index.html` | Home: energy markets, modelling, career, projects |
+| `power-electronics.html` | PV optimiser, V2G on-board charger, EV drivetrain |
+| `renewables.html` | Energy-system modelling stack, research influences |
+| `photography.html` | Portfolio categories and gear |
+| `404.html` | Not-found page |
+| `assets/css/style.css` | All styling, light and dark |
+| `sitemap.xml`, `robots.txt` | Search engine files |
 
 ## Editing
 
-Edit `index.html` for content and `assets/css/style.css` for styling. Push
-to `main` and GitHub Pages will redeploy in about a minute.
+Push to `main` and GitHub Pages redeploys in about a minute. When you add a
+page, add it to `sitemap.xml` and to the nav in every HTML file.
 
 To preview locally:
 

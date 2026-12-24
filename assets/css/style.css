@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --bg: #fafaf7;
   --fg: #1a1a1a;
   --muted: #5a5a5a;
@@ -44,6 +45,27 @@ main {
   padding: 4rem var(--pad) 6rem;
 }
 
+/* ---- accessibility ---- */
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--fg);
+  color: var(--bg);
+  border-bottom: none;
+  border-radius: 4px;
+}
+.skip-link:focus { top: 1rem; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* keeps units such as kHz intact inside uppercased headings */
+.unit { text-transform: none; }
+
 /* ---- top nav ---- */
 .topnav {
   width: min(100vw - 2 * var(--pad), var(--wide-width));
@@ -64,7 +86,7 @@ main {
   font-size: 0.78rem;
 }
 .topnav a:hover { color: var(--accent); }
-.topnav a.current { color: var(--fg); }
+.topnav a[aria-current] { color: var(--fg); }
 .topnav .nav-name {
   margin-right: auto;
   color: var(--fg);
@@ -166,14 +188,14 @@ section {
 
 /* per-section accents for the 8 knowledge domains */
 .domain                { --section-accent: var(--accent); }
-.domain.markets        { --section-accent: #2d8771; }  /* teal — grid & markets */
-.domain.fleet          { --section-accent: #c47633; }  /* amber — fuels & fleet */
-.domain.renewables-mod { --section-accent: #c99a2c; }  /* gold — solar & wind */
-.domain.forecast       { --section-accent: #6f63b3; }  /* indigo — ML & forecasting */
-.domain.optim          { --section-accent: #3a72a8; }  /* blue — optimisation */
-.domain.data           { --section-accent: #5a7a85; }  /* slate — data eng */
-.domain.geo            { --section-accent: #5a8c47; }  /* green — geo & topology */
-.domain.matlab         { --section-accent: #c4592c; }  /* MATLAB orange */
+.domain.markets        { --section-accent: #2a7d69; }  /* teal, grid & markets */
+.domain.fleet          { --section-accent: #a1612a; }  /* amber, fuels & fleet */
+.domain.renewables-mod { --section-accent: #8c6b1f; }  /* gold, solar & wind */
+.domain.forecast       { --section-accent: #6f63b3; }  /* indigo, ML & forecasting */
+.domain.optim          { --section-accent: #3a72a8; }  /* blue, optimisation */
+.domain.data           { --section-accent: #567580; }  /* slate, data eng */
+.domain.geo            { --section-accent: #4f7b3e; }  /* green, geo & topology */
+.domain.matlab         { --section-accent: #b65329; }  /* MATLAB orange */
 
 @media (prefers-color-scheme: dark) {
   .domain.markets        { --section-accent: #4ea591; }
@@ -202,11 +224,11 @@ section {
 }
 .domain .skill-card {
   border-top: 2px solid var(--section-accent);
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .domain .skill-card:hover {
   border-color: var(--section-accent);
   transform: translateY(-1px);
-  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .domain p a {
   color: var(--section-accent);
@@ -259,7 +281,7 @@ section {
   border: 1px solid var(--rule);
   border-radius: 6px;
   padding: 1.5rem 1rem;
-  margin: 1.25rem 0;
+  margin-block: 1.25rem;
   text-align: center;
   overflow-x: auto;
   font-family: var(--mono);
@@ -268,21 +290,27 @@ section {
 }
 .mermaid svg { max-width: 100%; height: auto; }
 
-/* ---- repo grid ---- */
-.repo-grid {
+/* ---- card grids and cards (shared) ---- */
+.repo-grid,
+.skill-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 0.75rem;
-  margin: 1rem 0;
+  margin-block: 1rem;
 }
-.repo {
-  display: block;
+.repo,
+.skill-card,
+.influence {
   background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 6px;
   padding: 0.85rem 1rem;
+}
+
+/* ---- repo cards ---- */
+.repo {
+  display: block;
   color: var(--fg);
-  border-bottom: 1px solid var(--rule);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 .repo:hover {
@@ -355,18 +383,6 @@ footer a {
 }
 
 /* ---- skills / toolbox ---- */
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
-}
-.skill-card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 0.85rem 1rem;
-}
 .skill-card h3 {
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -391,8 +407,8 @@ footer a {
 .spec-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.5rem 2rem;
-  margin: 1rem 0 1.5rem;
+  gap: 0.75rem 2rem;
+  margin-block: 1rem 1.5rem;
   padding: 1rem 1.25rem;
   background: var(--card);
   border: 1px solid var(--rule);
@@ -405,10 +421,9 @@ footer a {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-top: 0.25rem;
 }
 .spec-grid dd {
-  margin: 0 0 0.5rem;
+  margin: 0;
   color: var(--fg);
 }
 
@@ -417,39 +432,9 @@ footer a {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 1rem 0.75rem;
-  margin: 1rem 0;
+  margin-block: 1rem;
 }
-.gallery a {
-  display: flex;
-  flex-direction: column;
-  border-bottom: none;
-  color: var(--fg);
-}
-.gallery a img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
-  border-radius: 4px;
-  background: var(--card);
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-.gallery a:hover img {
-  transform: scale(1.02);
-  filter: brightness(1.05);
-}
-.gallery .caption {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: 0.45rem;
-  text-align: center;
-}
-.gallery a:hover .caption { color: var(--accent); }
-
-/* category tiles — used when we don't have hostable images */
+/* category tiles, used when we don't have hostable images */
 .cat-tiles a.cat {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -494,40 +479,19 @@ footer a {
   opacity: 0.85;
   margin-top: 0.25rem;
 }
-/* per-category palettes — moody, varied, tied loosely to subject */
+/* per-category palettes, moody, varied, tied loosely to subject */
 .cat-portrait  { background: linear-gradient(135deg, #6b4a3a 0%, #b8896a 50%, #d4ad8c 100%); }
 .cat-aerial    { background: linear-gradient(135deg, #1d3a5f 0%, #3e6f9c 50%, #7fb0d6 100%); }
 .cat-corporate { background: linear-gradient(135deg, #2a3340 0%, #4a5566 50%, #7a8595 100%); }
 .cat-sport     { background: linear-gradient(135deg, #7a2c1e 0%, #c2543a 50%, #e89368 100%); }
 .cat-analogue  { background: linear-gradient(135deg, #3a3528 0%, #6e6249 50%, #b3a47e 100%); }
 .cat-product   { background: linear-gradient(135deg, #2c4a3a 0%, #4f7a64 50%, #88b39c 100%); }
-.gallery .placeholder {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-  text-align: center;
-  padding: 1rem;
-  background: var(--card);
-  border-radius: 4px;
-}
-
 /* ---- influences (research) ---- */
 .influences {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1rem;
   margin: 1rem 0;
-}
-.influence {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 0.85rem 1rem;
 }
 .influence h3 {
   font-size: 0.95rem;
@@ -543,7 +507,8 @@ footer a {
 
 /* ---- mobile ---- */
 @media (max-width: 560px) {
-  main { padding: 2.5rem 1.25rem 4rem; }
+  :root { --pad: 1.25rem; }
+  main { padding: 2.5rem var(--pad) 4rem; }
   h1 { font-size: 1.55rem; }
   .intro-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .avatar { width: 96px; height: 96px; }
@@ -551,4 +516,12 @@ footer a {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .domain .skill-card:hover,
+  .repo:hover,
+  .cat-tiles a.cat:hover { transform: none; }
 }
