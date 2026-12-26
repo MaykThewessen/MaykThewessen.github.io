@@ -1,5 +1,6 @@
 // Homepage behaviour: start the moving picture, drive the pipeline rail and
-// the battery readout, and filter the toolbox. The page works without it.
+// the battery readout, load the real prices, and filter the toolbox. The page
+// works without it.
 
 import { startFlow } from './flow/start.js';
 
@@ -50,6 +51,30 @@ startFlow(() => import('./flow/scenes/index.js'), {
     rail.classList.remove('shown');
   },
 });
+
+// ---- real day-ahead prices -----------------------------------------------
+
+const dayAhead = document.querySelector('.day-ahead');
+const LOAD_AHEAD = '800px'; // before the section scrolls into view
+const PRICE_STATES = {
+  loading: 'Loading the prices.',
+  ready: '',
+  failed: 'The prices could not be loaded right now. The source below has them too.',
+};
+
+function showPriceState(state) {
+  dayAhead.dataset.state = state;
+  dayAhead.querySelector('[role="status"]').textContent = PRICE_STATES[state];
+}
+
+showPriceState('loading');
+new IntersectionObserver(([{ isIntersecting }], observer) => {
+  if (!isIntersecting) return;
+  observer.disconnect();
+  import('./dayahead/chart.js')
+    .then(({ startDayAhead }) => startDayAhead(dayAhead, showPriceState))
+    .catch(() => showPriceState('failed'));
+}, { rootMargin: LOAD_AHEAD }).observe(dayAhead);
 
 // ---- toolbox filter ------------------------------------------------------
 

@@ -7,7 +7,7 @@ Pages to serve files as they are instead of running Jekyll.
 
 | File | Content |
 |---|---|
-| `index.html` | Home: from weather to revenue, projects, career, toolbox |
+| `index.html` | Home: from weather to revenue, real day-ahead prices, projects, career, toolbox |
 | `power-electronics.html` | PV optimiser, V2G on-board charger, EV drivetrain |
 | `renewables.html` | Energy-system modelling stack, research influences |
 | `photography.html` | Four photographs, six series with a preview, and gear |
@@ -18,6 +18,7 @@ Pages to serve files as they are instead of running Jekyll.
 | `assets/js/home.js`, `electronics.js`, `renewables.js`, `photography.js` | Entry point per page |
 | `assets/js/stills.js` | Chooses between the moving picture and the stills, and falls back to the stills |
 | `assets/js/flow/` | The moving picture, hand-written WebGL2 |
+| `assets/js/dayahead/` | The real day-ahead prices on the homepage |
 | `assets/js/photos/` | The photo page: photographs that fall apart into points |
 | `assets/img/scenes/` | Stills of every scene |
 | `assets/img/photos/` | The photographs, in two widths, as AVIF and WebP |
@@ -78,10 +79,24 @@ treehouseenergy.nl. Check those links when a series changes there.
 Network, prices, dispatch, waveforms and weather are invented for the picture.
 The battery follows a schedule that `market.js` solves in the browser.
 
+## The real prices
+
+`#day-ahead` on the homepage shows the Dutch day-ahead price per quarter-hour
+for yesterday, today and tomorrow. The browser asks SMARD for it when the
+section comes near the screen. SMARD needs no key.
+
+- `prices.js` loads the week files and cuts them into days on the clock of
+  Amsterdam. SMARD files the Netherlands as filter 256 under the region `DE`.
+- `chart.js` fills in the `<template>` in the section, once per day. It moves
+  along every quarter-hour, and asks for tomorrow again until it is there.
+- A price that is missing stays missing. If SMARD does not answer, the section
+  says so and the rest of the page carries on.
+
 ## Tests
 
-The tests check that schedule, build every scene, and look for dead links,
-missing files and structured data that disagrees with the pages:
+The tests check that schedule, build every scene, cut days with a clock change
+or missing prices, and look for dead links, missing files and structured data
+that disagrees with the pages:
 
 ```sh
 node --test tests/*.test.mjs
@@ -96,6 +111,8 @@ the pictures for shared links with `tools/capture_share.mjs`.
 
 - Outline of the Netherlands: CBS / Kadaster provincial boundaries via PDOK,
   CC BY 4.0, merged and simplified.
+- Day-ahead prices: [Bundesnetzagentur | SMARD.de](https://www.smard.de/en),
+  CC BY 4.0.
 - Photographs: Mayk Thewessen, all rights reserved.
 - Typefaces: Smooch Sans and National Park, SIL Open Font License. The licence
   texts are next to the files in `assets/fonts/`.

@@ -66,6 +66,70 @@ html:not(.moving) .hold { height: auto; min-height: 100vh; padding-block: 18vh; 
 .about { display: grid; grid-template-columns: minmax(10rem, 17rem) minmax(0, var(--max-width)); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .about .avatar { display: block; width: 100%; height: auto; }
 
+/* the real day-ahead prices: three days on one scale */
+.price-wait { color: var(--muted); }
+.price-wait:empty, .day-ahead:not([data-state="ready"]) .price-board { display: none; }
+.day-ahead[data-state="loading"] { min-height: 58rem; }
+.price-current { margin: 2rem 0 0; }
+.price-current b { font-family: var(--display); font-weight: 500; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1; margin-right: 0.15em; }
+.price-current span { color: var(--muted); margin-left: 0.5rem; }
+.price-ink { position: absolute; }
+.price-ink .above { stop-color: var(--indigo); }
+.price-ink .below { stop-color: var(--teal); }
+
+.price-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2rem 0 1.5rem; padding-left: 2.75rem; }
+.price-day { margin: 0; display: flex; flex-direction: column; }
+.price-day figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin-bottom: 2rem; }
+.price-day figcaption h3 { margin: 0; }
+.price-day figcaption span, .price-note { color: var(--muted); font-size: 0.9375rem; }
+.price-note { margin: 0.75rem 0 0; }
+.price-note:empty { display: none; }
+
+.plot { position: relative; height: 20rem; margin-bottom: 2.25rem; cursor: crosshair; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
+.price-day + .price-day .plot { border-left: 1px solid var(--rule); }
+.plot[hidden], .price-day dl[hidden], .price-empty[hidden] { display: none; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot .line { fill: none; stroke: url(#price-ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.plot .area { fill: url(#price-ink); opacity: 0.16; }
+.plot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.plot:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.price-ticks span { position: absolute; inset-inline: 0; height: 0; border-top: 1px solid var(--rule); font-size: 0.875rem; line-height: 0; color: var(--muted); font-feature-settings: "tnum"; text-indent: -2.75rem; }
+.price-ticks .zero { border-color: var(--fg); color: var(--fg); }
+.price-day + .price-day .price-ticks span { text-indent: -999rem; overflow-x: clip; }
+.price-hours { position: absolute; inset: 100% 0 auto; font-size: 0.875rem; color: var(--muted); font-feature-settings: "tnum"; }
+.price-hours span { position: absolute; padding: 0.35rem 0 0 0.35rem; border-left: 1px solid var(--muted); line-height: 1.2; }
+
+.dot { display: block; width: 10px; height: 10px; border: 2px solid var(--fg); border-radius: 50%; background: var(--fg); }
+.dot.low { background: var(--bg); }
+.plot > .dot { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+.price-day dt .dot { display: inline-block; margin-right: 0.35rem; }
+.now-line, .cross { position: absolute; inset: 0 auto 0 var(--x); width: 0; border-left: 1px solid var(--fg); }
+.now-line .dot, .cross .dot { position: absolute; top: var(--y); left: -0.5px; translate: -50% -50%; }
+.now-line .dot, .cross .dot { width: 14px; height: 14px; border-color: var(--bg); }
+.now-line .dot { background: var(--indigo); }
+.now-line span { position: absolute; bottom: 100%; translate: -50%; font-weight: 700; font-size: 0.9375rem; }
+.cross[hidden], .now-line[hidden] { display: none; }
+.cross p { position: absolute; top: 0; left: 0.75rem; margin: 0; padding: 0.4rem 0.7rem; background: var(--fg); color: var(--bg); white-space: nowrap; line-height: 1.35; }
+.cross.before p { left: auto; right: 0.75rem; }
+.cross b, .cross p span { display: block; }
+.cross p span { font-size: 0.875rem; }
+
+.price-empty { display: grid; place-content: center; height: 20rem; margin: 0 0 2.25rem; padding: 1.5rem; background: var(--card); text-align: center; text-wrap: balance; }
+.price-day dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: clamp(0.75rem, 2.4vw, 2.25rem); margin: 0; }
+.price-day dt { font-size: 0.9375rem; color: var(--muted); white-space: nowrap; }
+.price-day dd { margin: 0; font-weight: 700; }
+.price-day dd + dd { font-weight: 400; font-size: 0.9375rem; color: var(--muted); }
+
+.price-table summary { padding: 0.7rem 0; cursor: pointer; }
+.price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 3rem; padding-block: 1rem; }
+.price-tables table { border-collapse: collapse; font-size: 0.875rem; font-feature-settings: "tnum"; }
+.price-tables caption { padding-bottom: 0.5rem; font-weight: 700; text-align: left; }
+.price-tables :is(th, td) { padding: 0.2rem 0; border-top: 1px solid var(--rule); text-align: right; font-weight: 400; }
+.price-tables th { color: var(--muted); }
+.price-tables th:first-child { text-align: left; }
+.day-ahead .note { font-size: 0.9375rem; color: var(--muted); }
+
 /* the pipeline as a chart made of lists */
 .flowchart {
   --line: color-mix(in srgb, var(--fg) 45%, transparent);
@@ -205,6 +269,14 @@ html:not(.moving) .hold { height: auto; min-height: 100vh; padding-block: 18vh; 
 
   .about { grid-template-columns: 1fr; }
   .about .avatar { width: 11rem; }
+
+  .day-ahead[data-state="loading"] { min-height: 102rem; }
+  .price-days { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .plot { height: 12rem; }
+  .price-empty { height: auto; margin: 0; }
+  .price-day + .price-day .plot { border-left: 0; }
+  .price-day + .price-day .price-ticks span { text-indent: -2.75rem; overflow-x: visible; }
+  .price-day dl { justify-content: space-between; gap: 1rem; }
 
   .flowchart { grid-template-columns: 1fr; gap: 1rem; }
   .flowchart .step { grid-area: auto; padding: 0.2rem 0 0.9rem 1rem; background: none; border-top: 0; border-left: 3px solid var(--topic); }

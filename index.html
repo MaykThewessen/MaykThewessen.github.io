@@ -254,7 +254,7 @@
           day down, in summer below zero, and the evening peak stands up
           right after it.
         </p>
-        <p class="note">Illustrative prices, not market data. January at the back, December in front.</p>
+        <p class="note">Illustrative prices, not market data. January at the back, December in front. <a href="#day-ahead">See the real ones.</a></p>
       </div>
     </section>
 
@@ -365,6 +365,63 @@
             into the open-source stack I depend on.
           </p>
         </div>
+      </section>
+
+      <section class="day-ahead" id="day-ahead">
+        <h2>What power costs today</h2>
+        <p>
+          The prices further up are illustrative. These are the real ones: the
+          Dutch day-ahead price for each quarter-hour of yesterday, today and
+          tomorrow, in Dutch time. Point at the chart or tap it to read a price.
+        </p>
+        <noscript><p>The chart needs JavaScript. The source below has the same prices.</p></noscript>
+        <p class="price-wait" role="status"></p>
+        <div class="price-board">
+          <p class="price-current"><b data-current="price"></b> EUR/MWh <span data-current="time"></span></p>
+          <svg class="price-ink" width="0" height="0" aria-hidden="true">
+            <linearGradient id="price-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
+              <stop class="above" /><stop class="below" />
+            </linearGradient>
+          </svg>
+          <div class="price-days"></div>
+          <details class="price-table">
+            <summary>All prices in a table</summary>
+            <div class="price-tables"></div>
+          </details>
+        </div>
+        <p class="note">
+          Source: <a href="https://www.smard.de/en">Bundesnetzagentur | SMARD.de</a>,
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          This page works out the averages and picks the lowest and highest.
+        </p>
+        <template>
+          <figure class="price-day">
+            <figcaption>
+              <h3 data-part="name"></h3>
+              <span data-part="date"></span>
+            </figcaption>
+            <div class="plot" data-part="plot">
+              <div class="price-ticks" data-part="ticks" aria-hidden="true"></div>
+              <svg data-part="curve" preserveAspectRatio="none" aria-hidden="true"><path class="area" data-part="area" /><path class="line" data-part="line" /></svg>
+              <i class="dot low" data-part="lowestDot"></i>
+              <i class="dot high" data-part="highestDot"></i>
+              <div class="now-line" data-part="nowLine" aria-hidden="true"><i class="dot"></i><span>now</span></div>
+              <div class="cross" data-part="cross" aria-hidden="true" hidden>
+                <i class="dot"></i>
+                <p><b data-part="crossPrice"></b><span data-part="crossTime"></span></p>
+              </div>
+              <div class="price-hours" data-part="hours" aria-hidden="true"></div>
+              <input type="range" min="0" step="1" data-part="slider" />
+            </div>
+            <p class="price-empty" data-part="empty"></p>
+            <dl data-part="stats">
+              <div><dt>Average</dt><dd data-part="average"></dd><dd>EUR/MWh</dd></div>
+              <div><dt><i class="dot low"></i>Lowest</dt><dd data-part="lowest"></dd><dd data-part="lowestTime"></dd></div>
+              <div><dt><i class="dot high"></i>Highest</dt><dd data-part="highest"></dd><dd data-part="highestTime"></dd></div>
+            </dl>
+            <p class="price-note" data-part="note"></p>
+          </figure>
+        </template>
       </section>
 
       <section class="pipeline" id="pipeline">
