@@ -1,0 +1,46 @@
+/* Power electronics and renewables: colours of their scenes, and the parts
+   that only these two pages have. */
+
+/* ---- power electronics ---- */
+.scene-board     { --from: #0d1110; --here: #130f0c; --to: #15110d; --length: 165vh; --hero-size: clamp(4.5rem, 12.4vw, 13rem); --hero-size-small: clamp(4rem, 21.5vw, 10rem); }
+.scene-converter { --from: #15110d; --here: #1b120c; --to: #17130f; }
+.scene-charger   { --from: #17130f; --here: #10161a; --to: #161110; }
+.scene-racer     { --from: #161110; --here: #20130d; --to: #3a2013; --length: 210vh; }
+.electronics .dawn {
+  --sunrise: linear-gradient(#3a2013, #84492a 26%, #cf8d5c 48%, #ecd0b0 68%, #e8e8e2 85%, var(--bg));
+  --dusk: linear-gradient(#3a2013, #33211a 25%, #1a1a1d 65%, var(--bg));
+}
+
+.scene-board .lede { max-width: 18em; }
+
+/* specifications, next to the picture */
+.specs { margin: 1.75rem 0; font-size: 0.9375rem; line-height: 1.45; }
+.specs > div {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.specs dt { color: var(--night-muted); }
+.specs dd { margin: 0; }
+
+/* ---- renewables ---- */
+.scene-field { --from: #0b1622; --here: #171c22; --to: #131a1c; --length: 165vh; --hero-size: clamp(4.5rem, 11.4vw, 12rem); --hero-size-small: clamp(4rem, 23vw, 10rem); }
+.scene-day   { --from: #131a1c; --here: #101d2c; --to: #33291b; }
+.renewables .dawn {
+  --sunrise: linear-gradient(#33291b, #7d6332 26%, #cda965 48%, #ecdcb4 68%, #e8ebe4 85%, var(--bg));
+  --dusk: linear-gradient(#33291b, #2b261d 25%, #181c1e 65%, var(--bg));
+}
+
+.influences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; margin-top: 2rem; }
+.influence { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+.influence p { margin-bottom: 0.6rem; }
+
+/* ---- small screens ---- */
+@media (max-width: 860px) {
+  .specs > div { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; }
+  .influences { grid-template-columns: 1fr; }
+  /* these drawings reach further to the right than those of the homepage */
+  html:not(.moving) .electronics .still { object-position: 96% 50%; }
+}

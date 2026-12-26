@@ -1,0 +1,193 @@
+/* Pages with a moving picture: the fixed canvas, the scenes that scroll over
+   it and the sunrise into the reading parts. Sections stack in three layers:
+   background gradient (-2), canvas (-1), text (0). */
+
+/* ---- canvas ---- */
+.stage {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+.moving .stage { display: block; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+
+.flow-labels { position: absolute; inset: 0; overflow: hidden; font-size: 0.9375rem; color: #f2f7fa; }
+.flow-labels span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  margin-top: -0.75rem;
+  text-shadow: 0 0 6px #07101c, 0 0 14px #07101c, 0 1px 2px #07101c;
+}
+.flow-labels i { position: absolute; top: 0; left: 0; height: 1px; opacity: 0; background: currentColor; transform-origin: 0 50%; }
+.flow-labels span[data-align="right"] { font-size: 1.0625rem; }
+.flow-labels span[data-small] { font-size: 0.8125rem; color: #c4d2dc; }
+
+/* ---- page frame ---- */
+.flow { --edge: clamp(1.25rem, 5vw, 5.5rem); }
+.flow main { max-width: none; padding: 0; }
+.flow .topbar { position: absolute; inset: 0 0 auto; z-index: 2; max-width: none; padding-inline: var(--edge); }
+.flow .topbar a, .flow .topbar span { color: #f2f7fa; }
+
+/* ---- scenes: always night, whatever the colour scheme ---- */
+.flow .scene {
+  --night-text: #f2f7fa;
+  --night-muted: #b9c8d3;
+  position: relative;
+  height: var(--length, 220vh);
+  margin: 0;
+  padding: 0 var(--edge);
+  display: flow-root;
+  color: var(--night-text);
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(var(--from), var(--here) 35%, var(--here) 60%, var(--to));
+}
+
+.copy {
+  position: sticky;
+  top: 24vh;
+  width: min(29rem, 38vw);
+  padding-top: 1px;
+}
+.scene:not(.hero) .copy { margin-top: 30vh; }
+.copy h2 { font-size: clamp(3rem, 5.6vw, 5.5rem); margin-bottom: 1.5rem; }
+.copy p { font-size: 1.125rem; }
+.copy h3 { margin-top: 1.75rem; }
+.copy a { color: inherit; }
+.copy .note { color: var(--night-muted); font-size: 0.9375rem; margin-top: 1.5rem; }
+
+.hero .copy { top: 0; padding-top: 15vh; width: min(100%, 78rem); pointer-events: none; display: flex; flex-direction: column; align-items: flex-start; }
+.moving .hero .copy { min-height: 100vh; min-height: 100svh; }
+.hero .copy a { pointer-events: auto; }
+.hero .intro-text { width: fit-content; }
+.hero h1 { width: min-content; font-size: min(var(--hero-size, clamp(5rem, 17.2vw, 17.5rem)), 28vh); line-height: 0.78; margin-left: -0.03em; }
+.hero .lede { font-size: clamp(1.375rem, 2.1vw, 1.875rem); line-height: 1.3; margin: 2.25rem 0 1rem; max-width: 27em; }
+.hero .lede + p { max-width: 36rem; color: #d3dfe7; }
+.hero .cue {
+  max-width: 24rem;
+  margin: auto 0 0;
+  padding-block: 1.5rem 2.5rem;
+  color: var(--night-muted);
+  font-size: 0.9375rem;
+}
+.narrow-only { display: none; }
+
+/* ---- scenes with a long story: the text scrolls past a standing picture ---- */
+.flow .long { height: auto; min-height: 200vh; }
+.scene.long .copy { position: relative; top: auto; margin-top: 38vh; padding-bottom: 42vh; }
+.long .copy p { font-size: 1.0625rem; }
+html:not(.moving) .long .copy { padding-bottom: 0; }
+html:not(.moving) .long .still {
+  position: sticky;
+  top: 0;
+  width: calc(100% + 2 * var(--edge));
+  max-width: none;
+  height: 100vh;
+  margin: -18vh calc(-1 * var(--edge)) -82vh;
+}
+
+/* ---- stills for readers without the moving picture ---- */
+.still { display: none; }
+html:not(.moving) .moving-only { display: none; }
+html:not(.moving) .scene { height: auto; min-height: 100vh; padding-block: 18vh; }
+html:not(.moving) .scene .copy { position: relative; top: auto; margin-top: 0; }
+html:not(.moving) .hero { padding-top: 0; }
+html:not(.moving) .dawn { height: 50vh; }
+html:not(.moving) .still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 50%;
+  mix-blend-mode: screen;
+  /* fades out behind the text and towards the next scene */
+  --shade: linear-gradient(90deg, rgb(0 0 0 / 0.12) 36%, #000 50%), linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask: var(--shade);
+  -webkit-mask-composite: source-in;
+  mask: var(--shade);
+  mask-composite: intersect;
+}
+html:not(.moving) .hero .still {
+  --shade: linear-gradient(90deg, rgb(0 0 0 / 0.16) 52%, #000 72%), linear-gradient(#000 80%, transparent);
+}
+
+/* ---- sunrise: night turns into the reading colours ---- */
+.dawn { position: relative; height: 120vh; }
+.dawn::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--sunrise); }
+@media (prefers-color-scheme: dark) {
+  .dawn { height: 70vh; }
+  .dawn::before { background: var(--dusk); }
+}
+
+/* ---- reading parts ---- */
+.reading { position: relative; }
+.reading > section, .reading > footer, .contact-copy, .contact footer {
+  width: min(100% - 2 * var(--edge), var(--wide-width));
+  margin-inline: auto;
+}
+.reading > section { scroll-margin-top: 4rem; }
+.reading > section:first-child { margin-top: 0; padding-top: 22vh; }
+.reading > section > p { max-width: var(--max-width); }
+.reading > footer { padding-bottom: 2rem; }
+
+/* ---- small screens ---- */
+@media (max-width: 860px) {
+  .wide-only { display: none; }
+  .narrow-only { display: inline; }
+  .flow-labels { font-size: 0.8125rem; }
+  .flow-labels span[data-align="right"] { font-size: 0.875rem; }
+}
+
+/* Narrow and not lying on its side. STACKED in engine.js has the same query. */
+@media (max-width: 860px) and (min-height: 561px), (max-width: 860px) and (orientation: portrait) {
+  /* Picture above, text below: the text hangs from the bottom edge. */
+  .flow .scene { display: flex; flex-direction: column; }
+  .scene .copy, .scene:not(.hero) .copy {
+    width: auto;
+    margin-top: auto;
+    top: auto;
+    bottom: 2.25rem;
+  }
+  .copy h2 { font-size: clamp(2.6rem, 11.5vw, 4.25rem); margin-bottom: 0.9rem; }
+  .copy p { font-size: 1.0625rem; line-height: 1.5; margin-bottom: 0.7rem; }
+  .copy .note { margin-top: 0.8rem; font-size: 0.875rem; line-height: 1.4; }
+  .hero .copy { margin-top: 0; bottom: auto; padding-top: 7rem; }
+  .hero h1 { font-size: min(var(--hero-size-small, clamp(4.5rem, 25vw, 11rem)), 28vh); line-height: 0.8; }
+  .hero .lede { margin-top: 1.5rem; font-size: 1.375rem; }
+  .hero .cue { padding-bottom: 1.25rem; }
+
+  html:not(.moving) .scene { padding-block: 0 4rem; min-height: 0; }
+  html:not(.moving) .scene .copy { margin-top: 0; bottom: auto; }
+  html:not(.moving) .hero { padding-bottom: 0; }
+  html:not(.moving) .hero .still { order: 1; }
+  html:not(.moving) .scene .still { position: static; height: auto; aspect-ratio: 1; --shade: linear-gradient(#000, #000), linear-gradient(transparent, #000 14%, #000 86%, transparent); margin: 4rem calc(-1 * var(--edge)) 0; width: calc(100% + 2 * var(--edge)); }
+
+  /* The picture first, then the story over a dimmed picture. */
+  .scene.long .copy { margin-top: 58vh; padding-bottom: 10vh; bottom: auto; }
+  html:not(.moving) .long .copy { padding-bottom: 0; }
+}
+
+/* phones held sideways: text and picture stay side by side */
+@media (max-height: 560px) {
+  .hero .copy { padding-top: 4.5rem; }
+  .hero h1 { font-size: min(var(--hero-size, 17vw), 30vh); }
+  .hero .lede { margin-top: 1.25rem; font-size: 1.25rem; }
+  .scene:not(.hero) .copy { width: 43vw; top: 7vh; }
+  .copy h2 { font-size: clamp(1.75rem, 9vh, 3rem); margin-bottom: 0.75rem; }
+  .copy p, .long .copy p { font-size: 0.875rem; line-height: 1.45; margin-bottom: 0.6rem; }
+  .copy .note { font-size: 0.8125rem; margin-top: 0.6rem; }
+}

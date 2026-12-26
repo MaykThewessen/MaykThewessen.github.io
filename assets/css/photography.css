@@ -1,0 +1,61 @@
+/* Photography: every section is one photograph that fills the window. */
+
+.photography .scene { --length: 210vh; --from: #0a0d10; --here: #0a0d10; --to: #0a0d10; }
+.photography .hero { --length: 175vh; --hero-size: clamp(4.5rem, 14vw, 14.5rem); --hero-size-small: clamp(4rem, 20.5vw, 9.5rem); }
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.moving .photo { position: absolute; inset: 0 0 auto; height: 100vh; }
+.moving.drawn .photo img { opacity: 0; }
+/* The last photograph is a pale sky: dark text, and daylight behind the points. */
+.photography .pale { --night-text: #0d1318; --night-muted: #2b353c; --here: #c6c8c9; --to: #c6c8c9; }
+
+/* shade behind the text while the document shows the photograph itself */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(5 8 11 / 0.78), rgb(5 8 11 / 0.68) 45%, rgb(5 8 11 / 0.1) 75%), linear-gradient(rgb(5 8 11 / 0.7), transparent 16%);
+}
+.pale .photo::after { background: linear-gradient(90deg, rgb(204 204 204 / 0.6) 30%, transparent 75%); }
+.moving.drawn .photo::after { content: none; }
+
+.photography .copy { z-index: 1; }
+.photography .scene:not(.hero) .copy { top: auto; bottom: 14vh; margin-top: 100vh; }
+.photography .copy h2 { margin-bottom: 0.75rem; }
+.place { margin: 1.5rem 0 0; font-size: 0.9375rem; color: var(--night-muted); }
+
+html:not(.moving) .photography .scene { min-height: 100vh; padding-block: 0 14vh; display: flex; flex-direction: column; justify-content: flex-end; }
+html:not(.moving) .photography .hero { justify-content: flex-start; }
+html:not(.moving) .photography .scene:not(.hero) .copy { bottom: auto; margin-top: 0; }
+
+.photography .dawn {
+  height: 40vh;
+  --sunrise: linear-gradient(#c6c8c9, var(--bg));
+  --dusk: linear-gradient(#c6c8c9, #5a636a 45%, var(--bg));
+}
+
+/* six series, each with one photograph */
+.series-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2rem; }
+.series-list h3 { margin: 0; }
+.series-list a { display: inline-block; }
+.series-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 0.8rem; }
+.series-list p { margin: 0.35rem 0 0; }
+.series { color: var(--muted); font-size: 0.9375rem; }
+
+.photography .reading > section:first-child { padding-top: 8vh; }
+.elsewhere .links a { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .photo::after { background: linear-gradient(rgb(5 8 11 / 0.72), rgb(5 8 11 / 0.55)); }
+  .pale .photo::after { background: rgb(204 204 204 / 0.7); }
+  .series-list { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
+}
+@media (max-width: 520px) {
+  .series-list { grid-template-columns: 1fr; }
+}

@@ -3,277 +3,317 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Renewable energy systems | Mayk Thewessen</title>
-  <meta name="description" content="Renewable energy systems design, optimisation, and research: PyPSA-Eur capacity expansion, BESS dispatch, grid congestion, NL energy transition." />
+  <title>Renewable energy system modelling with PyPSA | Mayk Thewessen</title>
+  <meta name="description" content="Renewable energy systems design, optimisation and research: PyPSA-Eur capacity expansion, BESS dispatch, grid congestion and the NL energy transition." />
   <meta name="author" content="Mayk Thewessen" />
   <link rel="canonical" href="https://maykthewessen.github.io/renewables.html" />
 
-  <meta property="og:title" content="Renewable energy systems | Mayk Thewessen" />
-  <meta property="og:description" content="Renewable energy systems design, optimisation, and research: PyPSA-Eur capacity expansion, BESS dispatch, grid congestion, NL energy transition." />
+  <meta property="og:title" content="Renewable energy system modelling with PyPSA | Mayk Thewessen" />
+  <meta property="og:description" content="Renewable energy systems design, optimisation and research: PyPSA-Eur capacity expansion, BESS dispatch, grid congestion and the NL energy transition." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maykthewessen.github.io/renewables.html" />
-  <meta property="og:image" content="https://maykthewessen.github.io/assets/img/mayk-thewessen-avatar.jpg" />
+  <meta property="og:image" content="https://maykthewessen.github.io/assets/img/share/renewables.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Mayk Thewessen" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
 
+  <meta name="theme-color" content="#0a1524" />
+
+  <link rel="preload" href="assets/fonts/smooch-sans-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/national-park-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/flow.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="assets/js/stills.js"></script>
+  <script type="module" src="assets/js/renewables.js" onerror="window.showStills?.()"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%A1</text></svg>" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://maykthewessen.github.io/renewables.html",
+        "url": "https://maykthewessen.github.io/renewables.html",
+        "name": "Renewable energy system modelling with PyPSA | Mayk Thewessen",
+        "description": "Renewable energy systems design, optimisation and research: PyPSA-Eur capacity expansion, BESS dispatch, grid congestion and the NL energy transition.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://maykthewessen.github.io/#website"
+        },
+        "author": {
+          "@id": "https://maykthewessen.github.io/#person"
+        },
+        "primaryImageOfPage": "https://maykthewessen.github.io/assets/img/share/renewables.jpg",
+        "breadcrumb": {
+          "@id": "https://maykthewessen.github.io/renewables.html#breadcrumb"
+        },
+        "about": [
+          "Renewable energy systems",
+          "Energy system modelling",
+          "Capacity expansion",
+          "Grid congestion",
+          "Battery energy storage"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://maykthewessen.github.io/renewables.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mayk Thewessen",
+            "item": "https://maykthewessen.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Renewables",
+            "item": "https://maykthewessen.github.io/renewables.html"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://maykthewessen.github.io/#person",
+        "name": "Mayk Thewessen",
+        "url": "https://maykthewessen.github.io/"
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="flow renewables">
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="topnav" aria-label="Primary">
-    <a href="/" class="nav-name">Mayk Thewessen</a>
-    <a href="/">Energy &amp; markets</a>
-    <a href="/power-electronics.html">Power electronics</a>
-    <a href="/renewables.html" aria-current="page">Renewables</a>
-    <a href="/photography.html">Photography</a>
-  </nav>
+
+  <div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+  <header class="topbar" data-quiet>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Mayk Thewessen</a><span aria-current="page">Renewables</span></nav>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/power-electronics.html">Power electronics</a>
+      <a href="/renewables.html" aria-current="page">Renewables</a>
+      <a href="/photography.html">Photography</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
   <main id="main">
 
-    <header class="intro">
-      <div class="intro-text">
-        <h1>Renewable energy systems</h1>
-        <p class="tagline">
-          Design, optimisation, and research for the energy transition,
-          mostly the Dutch grid, mostly hourly time-series, mostly in
-          Python on top of the open-source PyPSA stack. Independent work
-          runs through
-          <a href="https://www.treehouseenergy.nl">Treehouse Energy</a>;
-          investment-grade BESS &amp; grid analytics through
-          <a href="https://birdviewenergy.ai">Birdview Energy</a>.
-        </p>
-      </div>
-    </header>
-
-    <section class="about">
-      <h2>What I work on</h2>
-      <p>
-        Three problems, every project, in some combination:
-      </p>
-      <ul>
-        <li>
-          <strong>Capacity &amp; dispatch.</strong> Where should the next
-          GW of solar, wind, and storage land, and how does it operate
-          hour-by-hour against a co-evolving grid? Capacity expansion in
-          PyPSA-Eur, dispatch in linopy + HiGHS, with a custom HiPO
-          build for the heavier scenarios.
-        </li>
-        <li>
-          <strong>Markets.</strong> Forward power-price curves for NL and
-          neighbouring zones, BESS revenue stacking across day-ahead,
-          intraday, FCR, aFRR, and imbalance, and back-testing of
-          alternative bidding strategies. Calibrated against TenneT
-          imbalance, EPEX day-ahead, and the JAO flow-based domain.
-        </li>
-        <li>
-          <strong>Grid.</strong> NL high-voltage power flow, congestion
-          and curtailment under Dutch transmission constraints, and
-          connection-point feasibility for new BESS and industrial load.
-          AC and DC OPF, calibrated against published TenneT data.
-        </li>
-      </ul>
-      <p>
-        Concrete work on
-        <a href="https://www.treehouseenergy.nl">treehouseenergy.nl</a>:
-        BESS feasibility studies, grid-congestion analyses, hourly
-        time-series simulation, and forward curves for asset valuation.
-      </p>
-    </section>
-
-    <section class="pipeline">
-      <h2>Modelling stack</h2>
-      <p>
-        The pieces below are open-source and several of them have small
-        upstream PRs from me. The Dutch transition is not a problem
-        anyone solves with a closed tool.
-      </p>
-      <div class="skill-grid">
-
-        <div class="skill-card">
-          <h3>Energy-system modelling</h3>
-          <ul>
-            <li><b>PyPSA</b> · network &amp; dispatch</li>
-            <li><b>PyPSA-Eur</b> · pan-European reference</li>
-            <li><b>linopy</b> · LP/MIP on xarray</li>
-            <li><b>HiGHS / HiPO</b> · solver</li>
-            <li><b>atlite</b> · weather → CF profiles</li>
-            <li><b>powerplantmatching</b> · fleet</li>
-          </ul>
+    <section class="scene hero scene-field" data-scene="field">
+      <img class="still" src="assets/img/scenes/field.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" />
+      <div class="copy">
+        <h1 data-quiet>Renewable energy systems</h1>
+        <div class="intro-text" data-quiet>
+          <p class="lede">
+            Design, optimisation, and research for the energy transition.
+          </p>
+          <p>
+            Mostly the Dutch grid, mostly hourly time-series, mostly in
+            Python on top of the open-source PyPSA stack. Independent work
+            runs through <a href="https://www.treehouseenergy.nl">Treehouse Energy</a>;
+            investment-grade BESS &amp; grid analytics through
+            <a href="https://birdviewenergy.ai">Birdview Energy</a>.
+          </p>
         </div>
-
-        <div class="skill-card">
-          <h3>Weather &amp; resource</h3>
-          <ul>
-            <li><b>ERA5 · ERA5-Land</b> reanalysis</li>
-            <li><b>SARAH-3</b> solar irradiance</li>
-            <li><b>KNMI</b> NL weather stations</li>
-            <li><b>pvlib · windpowerlib</b></li>
-            <li><b>Renewables.ninja</b> · cross-checks</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <h3>Grid &amp; geo</h3>
-          <ul>
-            <li><b>OpenStreetMap</b> · transmission topology</li>
-            <li><b>TenneT</b> congestion &amp; imbalance</li>
-            <li><b>JAO</b> flow-based domain</li>
-            <li><b>geopandas · shapely · rasterio</b></li>
-            <li><b>networkx</b> for topology</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <h3>Markets &amp; data</h3>
-          <ul>
-            <li><b>ENTSO-E Transparency</b></li>
-            <li><b>Ned.nl</b> · NL solar &amp; wind truth</li>
-            <li><b>EPEX SPOT</b> day-ahead &amp; intraday</li>
-            <li><b>CBS</b> NL statistics</li>
-            <li><b>Vopak / industrial demand</b> overlays</li>
-          </ul>
-        </div>
-
       </div>
     </section>
 
-    <section class="influences-section">
-      <h2>Research influences</h2>
-      <p>
-        The methodology here doesn't come from nowhere. The shortlist of
-        researchers I lean on most for energy-system modelling:
-      </p>
-      <div class="influences">
-
-        <div class="influence">
-          <h3>Tom Brown</h3>
-          <p>
-            Lead architect of <a href="https://pypsa.org">PyPSA</a> and
-            PyPSA-Eur, the framework most of my work runs on. Influential
-            on cost-optimal pathways, sector coupling, and open European
-            energy modelling at TU Berlin.
-          </p>
-          <a href="https://nworbmot.org">nworbmot.org</a> ·
-          <a href="https://scholar.google.com/citations?user=fnXVODAAAAAJ">scholar</a>
-        </div>
-
-        <div class="influence">
-          <h3>Stefan Pfenninger</h3>
-          <p>
-            Renewables.ninja, Calliope, and a long line of papers on how
-            weather variability, transmission, and storage interact in
-            high-renewables systems. The reason "your dispatch model is
-            only as honest as its weather year" is the default assumption.
-          </p>
-          <a href="https://pfenninger.org">pfenninger.org</a> ·
-          <a href="https://www.renewables.ninja/">renewables.ninja</a>
-        </div>
-
-        <div class="influence">
-          <h3>Jesse Jenkins</h3>
-          <p>
-            Princeton ZERO Lab: capacity expansion, the role of "firm
-            clean" generation, and grid build-out as the binding
-            constraint on the energy transition. <em>Net Zero America</em>
-            and the GenX line of work have shaped how I frame
-            transmission and storage trade-offs in NL studies.
-          </p>
-          <a href="https://zero.lab.princeton.edu/">zero.lab.princeton.edu</a> ·
-          <a href="https://netzeroamerica.princeton.edu/">netzeroamerica</a>
-        </div>
-
-        <div class="influence">
-          <h3>Iain Staffell</h3>
-          <p>
-            Co-author on much of the renewables-availability literature
-            (with Pfenninger), and a steady stream of work on storage
-            economics, hydrogen, and the European power system at
-            Imperial.
-          </p>
-          <a href="https://profiles.imperial.ac.uk/i.staffell">imperial profile</a>
-        </div>
-
-        <div class="influence">
-          <h3>Fabian Neumann</h3>
-          <p>
-            PyPSA-Eur core developer alongside Tom Brown. High-resolution
-            European modelling, sector coupling, hydrogen networks. Many
-            of the methods I rely on day-to-day were first published as
-            PyPSA-Eur tutorials and notebooks by Fabian.
-          </p>
-          <a href="https://github.com/fneum">github.com/fneum</a>
-        </div>
-
-        <div class="influence">
-          <h3>Auke Hoekstra</h3>
-          <p>
-            EV adoption and energy-transition modelling at TU/e, in the
-            Dutch context. A useful sanity check whenever a
-            top-down NL scenario claims something the on-the-ground
-            adoption curve would not support.
-          </p>
-          <a href="https://research.tue.nl/en/persons/auke-hoekstra">tue.nl profile</a>
-        </div>
-
+    <section class="scene long scene-day" id="problems" data-scene="day">
+      <img class="still" src="assets/img/scenes/day.webp" width="1440" height="900" alt="" loading="lazy" decoding="async" />
+      <div class="copy" data-quiet>
+        <h2>Capacity, markets and grid</h2>
+        <p>Three problems, every project, in some combination.</p>
+        <h3>Capacity &amp; dispatch</h3>
+        <p>
+          Where should the next GW of solar, wind, and storage land, and how
+          does it operate hour-by-hour against a co-evolving grid? Capacity
+          expansion in PyPSA-Eur, dispatch in linopy + HiGHS, with a custom
+          HiPO build for the heavier scenarios.
+        </p>
+        <h3>Markets</h3>
+        <p>
+          Forward power-price curves for NL and neighbouring zones, BESS
+          revenue stacking across day-ahead, intraday, FCR, aFRR, and
+          imbalance, and back-testing of alternative bidding strategies.
+          Calibrated against TenneT imbalance, EPEX day-ahead, and the JAO
+          flow-based domain. The homepage shows
+          <a href="/#prices">how prices become revenue</a>.
+        </p>
+        <h3>Grid</h3>
+        <p>
+          NL high-voltage power flow, congestion and curtailment under Dutch
+          transmission constraints, and connection-point feasibility for new
+          BESS and industrial load. AC and DC OPF, calibrated against
+          published TenneT data.
+        </p>
+        <p>
+          Concrete work on
+          <a href="https://www.treehouseenergy.nl">treehouseenergy.nl</a>:
+          BESS feasibility studies, grid-congestion analyses, hourly
+          time-series simulation, and forward curves for asset valuation.
+        </p>
+        <p class="note">
+          Illustrative weather and output.
+          <span class="moving-only">One day passes while you scroll: wind carries the night, the sun fills the middle.</span>
+        </p>
       </div>
     </section>
+    <div class="dawn" data-dawn></div>
 
-    <section class="projects">
-      <h2>Selected pieces</h2>
-
-      <article class="project">
-        <h3>Birdcurve, NL forward power curve</h3>
+    <div class="reading" data-scene="rest">
+      <section id="stack" data-quiet>
+        <h2>Open-source modelling stack</h2>
         <p>
-          Hourly forward power-price curve for NL and neighbouring
-          zones, built bottom-up from fundamentals (fuel forwards, fleet
-          capacity, weather-driven renewables) and calibrated against
-          the cleared forward market. The reference curve I value BESS
-          revenue against.
+          Most of the pieces are open-source and several of them have small
+          upstream PRs from me. The Dutch transition is not a problem anyone
+          solves with a closed tool. The full list, from PyPSA and atlite to
+          ERA5, Ned.nl and JAO, is in the
+          <a href="/#toolbox">toolbox on the homepage</a>. On top of that come
+          CBS for NL statistics and overlays for Vopak and other industrial
+          demand.
         </p>
-      </article>
+      </section>
 
-      <article class="project">
-        <h3>NL grid power flow</h3>
+      <section id="pieces">
+        <h2>Models, thesis and public tools</h2>
+        <ul class="repo-list">
+          <li>
+            <a href="/#projects">Birdcurve, NL forward power curve</a>
+            <p>The reference curve I value BESS revenue against, built bottom-up from fuel forwards, fleet capacity and weather-driven renewables.</p>
+            <span class="lang">On the homepage</span>
+          </li>
+          <li>
+            <a href="/#grid-model">NL grid power flow</a>
+            <p>Congestion, curtailment risk under high-renewables scenarios, and connection-point capacity on a PyPSA-Eur-based model.</p>
+            <span class="lang">On the homepage</span>
+          </li>
+          <li>
+            <a href="https://github.com/MaykThewessen/V2G-Day-Ahead_2030">Day-ahead price formation in 2030</a>
+            <p>
+              MSc thesis: simulating day-ahead price formation in 2030 with
+              large-scale BESS and V2G acting and competing. Published with
+              code on GitHub and on
+              <a href="https://scholar.google.com/citations?user=07iloVQAAAAJ">Google Scholar</a>.
+            </p>
+            <span class="lang">MATLAB</span>
+          </li>
+          <li>
+            <a href="https://maykthewessen.github.io/Solar-DA-value-EPEX---NED-api/">Solar DA value NL</a>
+            <p>Market value of Dutch solar PV and wind production, from EPEX day-ahead prices and Ned.nl generation data.</p>
+            <span class="lang">Documentation</span>
+          </li>
+          <li>
+            <a href="https://maykthewessen.github.io/marktstammdatenplotter/">Marktstammdatenplotter</a>
+            <p>
+              Animated maps of installed wind and solar capacity in Germany,
+              from the public Marktstammdatenregister. My fork of
+              <a href="https://github.com/emmericp/marktstammdatenplotter">the project by emmericp</a>.
+            </p>
+            <span class="lang">Documentation</span>
+          </li>
+          <li>
+            <a href="/#open-source">Upstream contributions</a>
+            <p>PRs to linopy, PyPSA, powerplantmatching and atlite: tools I rely on, made faster and less surprising for everyone else solving the same problems.</p>
+            <span class="lang">On the homepage</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="influences">
+        <h2>Energy modelling researchers I lean on</h2>
         <p>
-          PyPSA-Eur-based model of the Dutch high-voltage network,
-          calibrated against TenneT data. Used to study congestion,
-          curtailment risk under high-renewables scenarios, and
-          connection-point capacity for new BESS and industrial load.
+          The methodology here doesn't come from nowhere. The shortlist of
+          researchers I lean on most for energy-system modelling:
         </p>
-      </article>
+        <div class="influences">
+          <div class="influence">
+            <h3>Tom Brown</h3>
+            <p>
+              Lead architect of <a href="https://pypsa.org">PyPSA</a> and
+              PyPSA-Eur, the framework most of my work runs on. Influential
+              on cost-optimal pathways, sector coupling, and open European
+              energy modelling at TU Berlin.
+            </p>
+            <a href="https://nworbmot.org">nworbmot.org</a> ·
+            <a href="https://scholar.google.com/citations?user=fnXVODAAAAAJ">scholar</a>
+          </div>
+          <div class="influence">
+            <h3>Stefan Pfenninger</h3>
+            <p>
+              Renewables.ninja, Calliope, and a long line of papers on how
+              weather variability, transmission, and storage interact in
+              high-renewables systems. The reason "your dispatch model is
+              only as honest as its weather year" is the default assumption.
+            </p>
+            <a href="https://pfenninger.org">pfenninger.org</a> ·
+            <a href="https://www.renewables.ninja/">renewables.ninja</a>
+          </div>
+          <div class="influence">
+            <h3>Jesse Jenkins</h3>
+            <p>
+              Princeton ZERO Lab: capacity expansion, the role of "firm
+              clean" generation, and grid build-out as the binding
+              constraint on the energy transition. <em>Net Zero America</em>
+              and the GenX line of work have shaped how I frame
+              transmission and storage trade-offs in NL studies.
+            </p>
+            <a href="https://zero.lab.princeton.edu/">zero.lab.princeton.edu</a> ·
+            <a href="https://netzeroamerica.princeton.edu/">netzeroamerica</a>
+          </div>
+          <div class="influence">
+            <h3>Iain Staffell</h3>
+            <p>
+              Co-author on much of the renewables-availability literature
+              (with Pfenninger), and a steady stream of work on storage
+              economics, hydrogen, and the European power system at
+              Imperial.
+            </p>
+            <a href="https://profiles.imperial.ac.uk/i.staffell">imperial profile</a>
+          </div>
+          <div class="influence">
+            <h3>Fabian Neumann</h3>
+            <p>
+              PyPSA-Eur core developer alongside Tom Brown. High-resolution
+              European modelling, sector coupling, hydrogen networks. Many
+              of the methods I rely on day-to-day were first published as
+              PyPSA-Eur tutorials and notebooks by Fabian.
+            </p>
+            <a href="https://github.com/fneum">github.com/fneum</a>
+          </div>
+          <div class="influence">
+            <h3>Auke Hoekstra</h3>
+            <p>
+              EV adoption and energy-transition modelling at TU/e, in the
+              Dutch context. A useful sanity check whenever a
+              top-down NL scenario claims something the on-the-ground
+              adoption curve would not support.
+            </p>
+            <a href="https://research.tue.nl/en/persons/auke-hoekstra">tue.nl profile</a>
+          </div>
+        </div>
+      </section>
 
-      <article class="project">
-        <h3>Day-ahead price formation in 2030 (MSc thesis)</h3>
+      <section class="also">
+        <h2>More of my work</h2>
+        <ul class="page-list">
+          <li><a href="/">Energy markets</a><p>From weather to power prices, batteries and revenue.</p></li>
+          <li><a href="/power-electronics.html">Power electronics</a><p>PV optimiser, V2G on-board charger, EV drivetrain.</p></li>
+          <li><a href="/photography.html">Photography</a><p>Landscapes and aerials, and the kit behind them.</p></li>
+        </ul>
+      </section>
+
+      <footer>
         <p>
-          Simulating day-ahead price formation in 2030 with large-scale
-          BESS and V2G acting and competing, published with
-          <a href="https://github.com/MaykThewessen/V2G-Day-Ahead_2030">code on GitHub</a>
-          and on
-          <a href="https://scholar.google.com/citations?user=07iloVQAAAAJ">Google Scholar</a>.
+          © Mayk Thewessen.
+          <a href="/#contact">Get in touch</a>.
+          <a href="https://github.com/MaykThewessen/MaykThewessen.github.io">Source on GitHub</a>.
         </p>
-      </article>
-
-      <article class="project">
-        <h3>Upstream contributions</h3>
-        <p>
-          Small but load-bearing PRs to the energy-modelling stack:
-          <a href="https://github.com/PyPSA/linopy">linopy</a>,
-          <a href="https://github.com/PyPSA/PyPSA">PyPSA</a>,
-          <a href="https://github.com/PyPSA/powerplantmatching">powerplantmatching</a>,
-          and <a href="https://github.com/PyPSA/atlite">atlite</a>.
-          Tools I rely on, made faster and less surprising for everyone
-          else solving the same problems.
-        </p>
-      </article>
-    </section>
-
-    <footer>
-      <p>
-        © Mayk Thewessen.
-        <a href="/">Back to home</a> ·
-        <a href="https://github.com/MaykThewessen/MaykThewessen.github.io">source</a>.
-      </p>
-    </footer>
+      </footer>
+    </div>
 
   </main>
 </body>

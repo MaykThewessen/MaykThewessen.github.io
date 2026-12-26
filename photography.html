@@ -3,150 +3,335 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Photography | Mayk Thewessen</title>
-  <meta name="description" content="Photography by Mayk Thewessen: landscape, aerial, portraits, events, analogue, product. Canon 6D Mark II, DJI drones, FPV builds. Portfolio at treehouseenergy.nl, archive on Flickr." />
+  <title>Landscape and aerial photography | Mayk Thewessen</title>
+  <meta name="description" content="Photography by Mayk Thewessen: landscape, aerial, portraits, events, analogue and product. Helmcken Falls, Dettifoss and the Maas from the air. Canon, DJI and FPV." />
   <meta name="author" content="Mayk Thewessen" />
   <link rel="canonical" href="https://maykthewessen.github.io/photography.html" />
 
-  <meta property="og:title" content="Photography | Mayk Thewessen" />
-  <meta property="og:description" content="Photography by Mayk Thewessen: landscape, aerial, portraits, events, analogue, product. Canon 6D Mark II, DJI drones, FPV builds. Portfolio at treehouseenergy.nl, archive on Flickr." />
+  <meta property="og:title" content="Landscape and aerial photography | Mayk Thewessen" />
+  <meta property="og:description" content="Photography by Mayk Thewessen: landscape, aerial, portraits, events, analogue and product. Helmcken Falls, Dettifoss and the Maas from the air. Canon, DJI and FPV." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maykthewessen.github.io/photography.html" />
-  <meta property="og:image" content="https://maykthewessen.github.io/assets/img/mayk-thewessen-avatar.jpg" />
+  <meta property="og:image" content="https://maykthewessen.github.io/assets/img/share/photography.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Mayk Thewessen" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
 
+  <meta name="theme-color" content="#0a1524" />
+
+  <link rel="preload" href="assets/fonts/smooch-sans-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/national-park-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/flow.css" />
+  <link rel="stylesheet" href="assets/css/photography.css" />
+  <script src="assets/js/stills.js"></script>
+  <script type="module" src="assets/js/photography.js" onerror="window.showStills?.()"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%A1</text></svg>" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://maykthewessen.github.io/photography.html",
+        "url": "https://maykthewessen.github.io/photography.html",
+        "name": "Landscape and aerial photography | Mayk Thewessen",
+        "description": "Photography by Mayk Thewessen: landscape, aerial, portraits, events, analogue and product. Helmcken Falls, Dettifoss and the Maas from the air. Canon, DJI and FPV.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://maykthewessen.github.io/#website"
+        },
+        "author": {
+          "@id": "https://maykthewessen.github.io/#person"
+        },
+        "primaryImageOfPage": "https://maykthewessen.github.io/assets/img/share/photography.jpg",
+        "breadcrumb": {
+          "@id": "https://maykthewessen.github.io/photography.html#breadcrumb"
+        },
+        "hasPart": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://maykthewessen.github.io/assets/img/photos/helmcken_falls_1280.webp",
+            "name": "Helmcken Falls, British Columbia",
+            "description": "Waterfall dropping from a river between pine trees into a dark round basin, seen from above",
+            "width": 1280,
+            "height": 949,
+            "creator": {
+              "@id": "https://maykthewessen.github.io/#person"
+            },
+            "creditText": "Mayk Thewessen",
+            "copyrightNotice": "© Mayk Thewessen"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://maykthewessen.github.io/assets/img/photos/dettifoss_1280.webp",
+            "name": "Dettifoss, Iceland",
+            "description": "Waterfall between ice and snow, seen straight from above",
+            "width": 1280,
+            "height": 958,
+            "creator": {
+              "@id": "https://maykthewessen.github.io/#person"
+            },
+            "creditText": "Mayk Thewessen",
+            "copyrightNotice": "© Mayk Thewessen"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://maykthewessen.github.io/assets/img/photos/maas_barge_1280.webp",
+            "name": "Inland shipping on the Maas",
+            "description": "Cargo barge sailing away through a bend in the river, between green banks, seen from the air",
+            "width": 1280,
+            "height": 950,
+            "creator": {
+              "@id": "https://maykthewessen.github.io/#person"
+            },
+            "creditText": "Mayk Thewessen",
+            "copyrightNotice": "© Mayk Thewessen"
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://maykthewessen.github.io/assets/img/photos/oak_branch_1280.webp",
+            "name": "Leaves",
+            "description": "Black and white photograph of an oak branch against a pale sky",
+            "width": 1280,
+            "height": 831,
+            "creator": {
+              "@id": "https://maykthewessen.github.io/#person"
+            },
+            "creditText": "Mayk Thewessen",
+            "copyrightNotice": "© Mayk Thewessen"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://maykthewessen.github.io/photography.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mayk Thewessen",
+            "item": "https://maykthewessen.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Photography",
+            "item": "https://maykthewessen.github.io/photography.html"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://maykthewessen.github.io/#person",
+        "name": "Mayk Thewessen",
+        "url": "https://maykthewessen.github.io/"
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="flow photography">
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="topnav" aria-label="Primary">
-    <a href="/" class="nav-name">Mayk Thewessen</a>
-    <a href="/">Energy &amp; markets</a>
-    <a href="/power-electronics.html">Power electronics</a>
-    <a href="/renewables.html">Renewables</a>
-    <a href="/photography.html" aria-current="page">Photography</a>
-  </nav>
-  <main id="main" class="photography">
-    <header class="photo-intro">
-      <h1>Photography</h1>
-      <p>Six series from my work on film, on digital and from the air.
-        Open a series on Treehouse Energy or browse the <a href="https://www.flickr.com/photos/61742418@N02">Flickr archive</a>.</p>
-    </header>
 
-    <nav class="gallery" aria-label="Photo series on Treehouse Energy">
-      <a href="https://www.treehouseenergy.nl/photography/#cat-aerial">
-        <img src="assets/img/photography/aerial-helmcken-falls.webp" width="1280" height="949"
-             alt="Aerial view straight down Helmcken Falls as it plunges into a dark canyon pool ringed by forest" decoding="async">
-        <span>Aerial &amp; drone<small>Helmcken Falls, Canada</small></span>
-      </a>
-      <a href="https://www.treehouseenergy.nl/photography/#cat-portraits">
-        <img src="assets/img/photography/portrait-piano-night.webp" width="1280" height="767"
-             alt="Young woman looking up from behind the lid of the public station piano at Eindhoven Centraal at night" decoding="async">
-        <span>Portraits<small>Station piano, Eindhoven</small></span>
-      </a>
-      <a href="https://www.treehouseenergy.nl/photography/#cat-sport">
-        <img src="assets/img/photography/sport-buggy-drift-quarry.webp" width="1280" height="831"
-             alt="Side-by-side buggy drifting through a sand quarry, dragging a wall of dust behind it" decoding="async">
-        <span>Sport &amp; events<small>Drifting in the quarry</small></span>
-      </a>
-      <a href="https://www.treehouseenergy.nl/photography/#cat-corporate">
-        <img src="assets/img/photography/corporate-taylor-solar-lab.webp" width="1280" height="831"
-             alt="Engineers testing power electronics at a lab bench with oscilloscopes and prototype boards" decoding="async">
-        <span>Corporate<small>Taylor Solar lab</small></span>
-      </a>
-      <a href="https://www.treehouseenergy.nl/photography/#cat-analog">
-        <img src="assets/img/photography/analog-film-cameras-table.webp" width="1280" height="825"
-             alt="Black-and-white still of vintage film cameras and lenses gathered on a table" decoding="async">
-        <span>Analogue film<small>Cameras and lenses</small></span>
-      </a>
-      <a href="https://www.treehouseenergy.nl/photography/#cat-product">
-        <img src="assets/img/photography/product-pear-cider-bottles.webp" width="1280" height="1890"
-             alt="Three slender bottles of golden pear cider on a wooden table, orchard greenery soft behind them" decoding="async">
-        <span>Product<small>Pear cider, South Limburg</small></span>
-      </a>
+  <div class="stage" aria-hidden="true"><canvas></canvas></div>
+
+  <header class="topbar">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Mayk Thewessen</a><span aria-current="page">Photography</span></nav>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/power-electronics.html">Power electronics</a>
+      <a href="/renewables.html">Renewables</a>
+      <a href="/photography.html" aria-current="page">Photography</a>
+      <a href="/#contact">Contact</a>
     </nav>
+  </header>
 
-    <section class="about">
-      <h2>How I shoot</h2>
-      <p>
-        Stills on the Canon body, aerial on DJI for clean cinematic
-        moves, FPV builds for the shots a stabilised gimbal can't get:
-        proximity flying through structures, dive lines, racing-line
-        chase. Six different cameras, one workflow.
-      </p>
-      <p>
-        The point is the place and the moment, not the kit. But the kit
-        shapes what's possible, so I keep a working set rather than a
-        collection.
-      </p>
-    </section>
+  <main id="main">
 
-    <section class="gear-section">
-      <h2>Gear</h2>
-      <div class="skill-grid">
-
-        <div class="skill-card">
-          <h3>Stills, Canon</h3>
-          <ul>
-            <li><b>Canon 6D Mark II</b> · 26 MP full-frame</li>
-            <li><b>EF 24–105 mm f/4 L</b> · walkaround</li>
-            <li><b>EF 28–300 mm f/3.5–5.6 L</b> · superzoom</li>
-            <li><b>EF 50 mm f/1.8</b> · low-light prime</li>
-            <li><b>EF 85 mm f/1.8</b> · portrait prime</li>
-          </ul>
+    <section class="scene hero" id="helmcken-falls" data-scene="helmcken_falls">
+      <picture class="photo">
+        <source type="image/avif" srcset="assets/img/photos/helmcken_falls_640.avif 640w, assets/img/photos/helmcken_falls_1280.avif 1280w" sizes="max(100vw, 135vh)" />
+        <img src="assets/img/photos/helmcken_falls_1280.webp" srcset="assets/img/photos/helmcken_falls_640.webp 640w, assets/img/photos/helmcken_falls_1280.webp 1280w" sizes="max(100vw, 135vh)" width="1280" height="949" alt="Waterfall dropping from a river between pine trees into a dark round basin, seen from above" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="copy">
+        <h1>Photography</h1>
+        <div class="intro-text">
+          <p class="lede">
+            A long-running side practice across stills, aerial, and FPV video.
+          </p>
+          <p>
+            Portraits, events, corporate, product, and a fair amount of
+            analogue. Curated portfolio on
+            <a href="https://www.treehouseenergy.nl/photography/">treehouseenergy.nl</a>; full archive on
+            <a href="https://www.flickr.com/photos/61742418@N02">Flickr</a>.
+          </p>
+          <p class="place">Helmcken Falls, British Columbia</p>
         </div>
-
-        <div class="skill-card">
-          <h3>Aerial, DJI</h3>
-          <ul>
-            <li><b>DJI Phantom 3 Advanced</b> · long-range workhorse</li>
-            <li><b>DJI Mini 3 Pro</b> · sub-250 g, EU-friendly</li>
-            <li>GPS-stabilised, gimbal-locked footage</li>
-            <li>Auto-routines for orbit / waypoint shots</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <h3>FPV, full acro</h3>
-          <ul>
-            <li><b>5″ FPV quad</b> · cinematic &amp; freestyle</li>
-            <li><b>3″ FPV quad</b> · tight-space cinematic</li>
-            <li>Full-acro mode (no GPS, no level-assist)</li>
-            <li>Self-built, self-tuned, self-repaired</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <h3>Post</h3>
-          <ul>
-            <li><b>Lightroom Classic</b> · catalogue &amp; develop</li>
-            <li><b>Photoshop</b> · selective fixes &amp; composites</li>
-            <li><b>DaVinci Resolve</b> · video grade</li>
-            <li>Backup: local NAS + offsite</li>
-          </ul>
-        </div>
-
       </div>
     </section>
 
-    <section class="elsewhere">
-      <h2>Elsewhere</h2>
-      <ul class="links">
-        <li><a href="https://www.treehouseenergy.nl/photography/">Portfolio · Treehouse Energy</a>: curated, by category.</li>
-        <li><a href="https://www.flickr.com/photos/61742418@N02">Flickr · MaykThewessen</a>: full archive, chronological.</li>
-        <li><a href="mailto:mayk@treehouseenergy.nl">mayk@treehouseenergy.nl</a>: for shoots &amp; commissions.</li>
-      </ul>
+    <section class="scene" id="dettifoss" data-scene="dettifoss">
+      <picture class="photo">
+        <source type="image/avif" srcset="assets/img/photos/dettifoss_640.avif 640w, assets/img/photos/dettifoss_1280.avif 1280w" sizes="max(100vw, 134vh)" />
+        <img src="assets/img/photos/dettifoss_1280.webp" srcset="assets/img/photos/dettifoss_640.webp 640w, assets/img/photos/dettifoss_1280.webp 1280w" sizes="max(100vw, 134vh)" width="1280" height="958" alt="Waterfall between ice and snow, seen straight from above" loading="lazy" decoding="async" />
+      </picture>
+      <div class="copy">
+        <h2>Dettifoss, Iceland</h2>
+        <p>Ice, snow and falling water, seen straight from above.</p>
+      </div>
     </section>
 
-    <footer>
-      <p>
-        © Mayk Thewessen.
-        <a href="/">Back to home</a> ·
-        <a href="https://github.com/MaykThewessen/MaykThewessen.github.io">source</a>.
-      </p>
-    </footer>
+    <section class="scene" id="maas" data-scene="maas_barge">
+      <picture class="photo">
+        <source type="image/avif" srcset="assets/img/photos/maas_barge_640.avif 640w, assets/img/photos/maas_barge_1280.avif 1280w" sizes="max(100vw, 135vh)" />
+        <img src="assets/img/photos/maas_barge_1280.webp" srcset="assets/img/photos/maas_barge_640.webp 640w, assets/img/photos/maas_barge_1280.webp 1280w" sizes="max(100vw, 135vh)" width="1280" height="950" alt="Cargo barge sailing away through a bend in the river, between green banks, seen from the air" loading="lazy" decoding="async" />
+      </picture>
+      <div class="copy">
+        <h2>Inland shipping on the Maas</h2>
+        <p>A cargo barge between green banks, seen from the air.</p>
+      </div>
+    </section>
+
+    <section class="scene pale" id="leaves" data-scene="oak_branch">
+      <picture class="photo">
+        <source type="image/avif" srcset="assets/img/photos/oak_branch_640.avif 640w, assets/img/photos/oak_branch_1280.avif 1280w" sizes="max(100vw, 154vh)" />
+        <img src="assets/img/photos/oak_branch_1280.webp" srcset="assets/img/photos/oak_branch_640.webp 640w, assets/img/photos/oak_branch_1280.webp 1280w" sizes="max(100vw, 154vh)" width="1280" height="831" alt="Black and white photograph of an oak branch against a pale sky" loading="lazy" decoding="async" />
+      </picture>
+      <div class="copy">
+        <h2>Leaves</h2>
+        <p>Analogue, on 35 mm film.</p>
+      </div>
+    </section>
+    <div class="dawn" data-scene="end"></div>
+
+    <div class="reading">
+      <section id="categories">
+        <h2>Portfolio by category</h2>
+        <p>
+          Six working categories. Each one opens its set in the portfolio on
+          treehouseenergy.nl.
+        </p>
+        <ul class="series-list">
+          <li>
+            <h3><a href="https://www.treehouseenergy.nl/photography/#cat-aerial"><img src="assets/img/photography/aerial-helmcken-falls.webp" width="1280" height="949" alt="Aerial view straight down Helmcken Falls as it plunges into a dark canyon pool ringed by forest" loading="lazy" decoding="async" />Aerial &amp; drone</a></h3>
+            <p class="series">Helmcken Falls, Canada</p>
+            <p>Landscapes and events from the air, with DJI and FPV drones. On this page: <a href="#helmcken-falls">Helmcken Falls</a> and <a href="#dettifoss">Dettifoss</a>.</p>
+          </li>
+          <li>
+            <h3><a href="https://www.treehouseenergy.nl/photography/#cat-portraits"><img src="assets/img/photography/portrait-piano-night.webp" width="1280" height="767" alt="Young woman looking up from behind the lid of the public station piano at Eindhoven Centraal at night" loading="lazy" decoding="async" />Portraits</a></h3>
+            <p class="series">Station piano, Eindhoven</p>
+            <p>People, in colour and in black and white.</p>
+          </li>
+          <li>
+            <h3><a href="https://www.treehouseenergy.nl/photography/#cat-sport"><img src="assets/img/photography/sport-buggy-drift-quarry.webp" width="1280" height="831" alt="Side-by-side buggy drifting through a sand quarry, dragging a wall of dust behind it" loading="lazy" decoding="async" />Sport &amp; events</a></h3>
+            <p class="series">Drifting in the quarry</p>
+            <p>Races, rallies and the people around them.</p>
+          </li>
+          <li>
+            <h3><a href="https://www.treehouseenergy.nl/photography/#cat-corporate"><img src="assets/img/photography/corporate-taylor-solar-lab.webp" width="1280" height="831" alt="Engineers testing power electronics at a lab bench with oscilloscopes and prototype boards" loading="lazy" decoding="async" />Corporate</a></h3>
+            <p class="series">Taylor Solar lab</p>
+            <p>Companies, premises and technology. On this page: <a href="#maas">inland shipping</a>.</p>
+          </li>
+          <li>
+            <h3><a href="https://www.treehouseenergy.nl/photography/#cat-analog"><img src="assets/img/photography/analog-film-cameras-table.webp" width="1280" height="825" alt="Black-and-white still of vintage film cameras and lenses gathered on a table" loading="lazy" decoding="async" />Analogue film</a></h3>
+            <p class="series">Cameras and lenses</p>
+            <p>35 mm film. On this page: <a href="#leaves">leaves</a>.</p>
+          </li>
+          <li>
+            <h3><a href="https://www.treehouseenergy.nl/photography/#cat-product"><img src="assets/img/photography/product-pear-cider-bottles.webp" width="1280" height="1890" alt="Three slender bottles of golden pear cider on a wooden table, orchard greenery soft behind them" loading="lazy" decoding="async" />Product</a></h3>
+            <p class="series">Pear cider, South Limburg</p>
+            <p>Studio and product photography.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how">
+        <h2>How I shoot</h2>
+        <p>
+          Stills on the Canon body, aerial on DJI for clean cinematic
+          moves, FPV builds for the shots a stabilised gimbal can't get:
+          proximity flying through structures, dive lines, racing-line
+          chase. Six different cameras, one workflow.
+        </p>
+        <p>
+          The point is the place and the moment, not the kit. But the kit
+          shapes what's possible, so I keep a working set rather than a
+          collection.
+        </p>
+      </section>
+
+      <section id="gear">
+        <h2>Cameras, drones and editing</h2>
+        <div class="kit data">
+          <div>
+            <h3>Stills, Canon</h3>
+            <ul>
+              <li><b>Canon 6D Mark II</b> · 26 MP full-frame</li>
+              <li><b>EF 24–105 mm f/4 L</b> · walkaround</li>
+              <li><b>EF 28–300 mm f/3.5–5.6 L</b> · superzoom</li>
+              <li><b>EF 50 mm f/1.8</b> · low-light prime</li>
+              <li><b>EF 85 mm f/1.8</b> · portrait prime</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Aerial, DJI</h3>
+            <ul>
+              <li><b>DJI Phantom 3 Advanced</b> · long-range workhorse</li>
+              <li><b>DJI Mini 3 Pro</b> · sub-250 g, EU-friendly</li>
+              <li>GPS-stabilised, gimbal-locked footage</li>
+              <li>Auto-routines for orbit / waypoint shots</li>
+            </ul>
+          </div>
+          <div>
+            <h3>FPV, full acro</h3>
+            <ul>
+              <li><b>5″ FPV quad</b> · cinematic &amp; freestyle</li>
+              <li><b>3″ FPV quad</b> · tight-space cinematic</li>
+              <li>Full-acro mode (no GPS, no level-assist)</li>
+              <li>Self-built, self-tuned, self-repaired</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Post</h3>
+            <ul>
+              <li><b>Lightroom Classic</b> · catalogue &amp; develop</li>
+              <li><b>Photoshop</b> · selective fixes &amp; composites</li>
+              <li><b>DaVinci Resolve</b> · video grade</li>
+              <li>Backup: local NAS + offsite</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="elsewhere" id="elsewhere">
+        <h2>Portfolio, archive and commissions</h2>
+        <ul class="links">
+          <li><a href="https://www.treehouseenergy.nl/photography/">Portfolio on treehouseenergy.nl</a>: curated, by category.</li>
+          <li><a href="https://www.flickr.com/photos/61742418@N02">Flickr</a>: full archive, chronological.</li>
+          <li><a href="https://www.youtube.com/@MaykThewessen/videos">YouTube</a>: film and video.</li>
+          <li><a href="mailto:mayk@treehouseenergy.nl">mayk@treehouseenergy.nl</a>: for shoots &amp; commissions.</li>
+        </ul>
+      </section>
+
+      <section class="also">
+        <h2>More of my work</h2>
+        <ul class="page-list">
+          <li><a href="/">Energy markets</a><p>From weather to power prices, batteries and revenue.</p></li>
+          <li><a href="/power-electronics.html">Power electronics</a><p>PV optimiser, V2G on-board charger, EV drivetrain.</p></li>
+          <li><a href="/renewables.html">Renewables</a><p>Energy-system modelling and the research that shaped it.</p></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>
+          © Mayk Thewessen.
+          <a href="/#contact">Get in touch</a>.
+          <a href="https://github.com/MaykThewessen/MaykThewessen.github.io">Source on GitHub</a>.
+        </p>
+      </footer>
+    </div>
 
   </main>
 </body>
