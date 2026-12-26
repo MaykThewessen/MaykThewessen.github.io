@@ -72,7 +72,7 @@ html:not(.moving) .hold { height: auto; min-height: 100vh; padding-block: 18vh; 
 .day-ahead[data-state="loading"] { min-height: 58rem; }
 .price-current { margin: 2rem 0 0; }
 .price-current b { font-family: var(--display); font-weight: 500; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1; margin-right: 0.15em; }
-.price-current span { color: var(--muted); margin-left: 0.5rem; }
+.price-current [data-current="time"] { color: var(--muted); margin-left: 0.5rem; }
 .price-ink { position: absolute; }
 .price-ink .above { stop-color: var(--indigo); }
 .price-ink .below { stop-color: var(--teal); }
@@ -109,7 +109,7 @@ html:not(.moving) .hold { height: auto; min-height: 100vh; padding-block: 18vh; 
 .now-line .dot, .cross .dot { width: 14px; height: 14px; border-color: var(--bg); }
 .now-line .dot { background: var(--indigo); }
 .now-line span { position: absolute; bottom: 100%; translate: -50%; font-weight: 700; font-size: 0.9375rem; }
-.cross[hidden], .now-line[hidden] { display: none; }
+.cross[hidden], .now-line[hidden], .no-price > .dot { display: none; }
 .cross p { position: absolute; top: 0; left: 0.75rem; margin: 0; padding: 0.4rem 0.7rem; background: var(--fg); color: var(--bg); white-space: nowrap; line-height: 1.35; }
 .cross.before p { left: auto; right: 0.75rem; }
 .cross b, .cross p span { display: block; }

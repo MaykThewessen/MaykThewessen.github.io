@@ -137,6 +137,7 @@ class DayView {
     const { price } = this.day.quarters[i];
     element.style.setProperty('--x', `${((i + 0.5) / this.day.quarters.length) * 100}%`);
     element.style.setProperty('--y', `${this.yOf(price ?? 0)}%`);
+    element.classList.toggle('no-price', price === null);
   }
 
   setSlider(i) {
@@ -181,7 +182,9 @@ function tableOf(day) {
 
 function fillCurrent(section, today, now) {
   const i = indexAt(today, now);
-  section.querySelector('[data-current="price"]').textContent = money(today.quarters[i].price);
+  const { price } = today.quarters[i];
+  section.querySelector('[data-current="price"]').textContent = money(price);
+  section.querySelector('[data-current="unit"]').hidden = price === null;
   section.querySelector('[data-current="time"]').textContent = `now, ${spanOf(today, i)}`;
 }
 
