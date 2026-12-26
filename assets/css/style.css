@@ -100,6 +100,7 @@ main {
 /* break out of the narrow prose column, capped at --wide-width */
 .repo-grid,
 .mermaid,
+.photo-intro,
 .gallery,
 .skill-grid,
 .spec-grid {
@@ -427,65 +428,108 @@ footer a {
   color: var(--fg);
 }
 
-/* ---- gallery ---- */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 1rem 0.75rem;
-  margin-block: 1rem;
-}
-/* category tiles, used when we don't have hostable images */
-.cat-tiles a.cat {
-  position: relative;
-  aspect-ratio: 4 / 3;
+/* ---- photography ---- */
+.photography { padding-top: 1.5rem; }
+.photo-intro {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1rem 1.1rem;
-  border-radius: 4px;
-  border-bottom: none;
-  color: #fff;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
-.cat-tiles a.cat::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.45) 100%);
-  pointer-events: none;
+.photo-intro h1 {
+  font-size: clamp(2.4rem, 7vw, 4.75rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 0;
 }
-.cat-tiles a.cat:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+.photo-intro p {
+  max-width: 39ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
-.cat-tiles .cat-label,
-.cat-tiles .cat-sub {
+.gallery {
   position: relative;
-  z-index: 1;
+  display: grid;
+  gap: 2rem;
 }
-.cat-tiles .cat-label {
-  font-family: var(--sans);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+.gallery a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border: none;
+  color: var(--fg);
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
-.cat-tiles .cat-sub {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
-  margin-top: 0.25rem;
+.gallery small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: normal;
+  font-weight: 400;
 }
-/* per-category palettes, moody, varied, tied loosely to subject */
-.cat-portrait  { background: linear-gradient(135deg, #6b4a3a 0%, #b8896a 50%, #d4ad8c 100%); }
-.cat-aerial    { background: linear-gradient(135deg, #1d3a5f 0%, #3e6f9c 50%, #7fb0d6 100%); }
-.cat-corporate { background: linear-gradient(135deg, #2a3340 0%, #4a5566 50%, #7a8595 100%); }
-.cat-sport     { background: linear-gradient(135deg, #7a2c1e 0%, #c2543a 50%, #e89368 100%); }
-.cat-analogue  { background: linear-gradient(135deg, #3a3528 0%, #6e6249 50%, #b3a47e 100%); }
-.cat-product   { background: linear-gradient(135deg, #2c4a3a 0%, #4f7a64 50%, #88b39c 100%); }
+.gallery a::after {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+}
+.gallery img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.8rem;
+}
+.gallery a:focus-visible { color: var(--accent); }
+
+/* A shared print on large pointer devices. Touch gets each whole photograph. */
+@supports selector(:has(a)) {
+  @media (min-width: 52rem) and (hover: hover) and (pointer: fine) {
+    .gallery {
+      --index-width: 32%;
+      grid-template-columns: var(--index-width);
+      justify-content: end;
+      gap: 0;
+    }
+    .gallery a {
+      padding-block: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .gallery a:last-child { border-bottom: 1px solid var(--rule); }
+    .gallery img {
+      grid-column: auto;
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(100% - var(--index-width) - 2rem);
+      height: 100%;
+      margin: 0;
+      object-fit: contain;
+      object-position: center;
+      background: var(--card);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .gallery:not(:has(a:hover, a:focus-visible)) a:first-child,
+    .gallery:not(:has(a:focus-visible)) a:hover { color: var(--accent); }
+    .gallery:not(:has(a:hover, a:focus-visible)) a:first-child img,
+    .gallery a:focus-visible img,
+    .gallery:not(:has(a:focus-visible)) a:hover img { opacity: 1; }
+    .gallery:has(a:focus-visible) img { transition: none; }
+  }
+}
+
 /* ---- influences (research) ---- */
 .influences {
   display: grid;
@@ -522,6 +566,5 @@ footer a {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
   .domain .skill-card:hover,
-  .repo:hover,
-  .cat-tiles a.cat:hover { transform: none; }
+  .repo:hover { transform: none; }
 }

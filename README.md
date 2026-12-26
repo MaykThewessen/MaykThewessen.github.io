@@ -26,3 +26,9 @@ To preview locally:
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
+
+The photography index uses six of Mayk's WebP previews from the Treehouse
+gallery. Check each link against the corresponding `#cat-…` heading on
+the gallery when changing a series. On desktop, hover or tab through all
+six links to check the large preview. On touch screens each link shows
+the full photograph. Both layouts work with JavaScript disabled.
