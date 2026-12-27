@@ -21,9 +21,9 @@ const CORRIDORS = [
   'wateringen maasvlakte', 'maasvlakte crayestein', 'crayestein krimpen', 'bleiswijk krimpen',
   'geertruidenberg rilland', 'rilland borssele',
 ];
-const REGIONAL = [
+export const REGIONAL = [
   'eemshaven groningen', 'groningen leeuwarden', 'leeuwarden ens', 'meeden emmen', 'emmen hengelo',
-  'beverwijk middenmeer', 'utrecht diemen', 'utrecht dodewaard', 'maasbracht maastricht', 'middenmeer lelystad',
+  'beverwijk middenmeer', 'utrecht diemen', 'utrecht dodewaard', 'maasbracht maastricht', 'middenmeer oostzaan',
 ];
 const CONGESTED = new Set(['krimpen geertruidenberg', 'ens lelystad', 'geertruidenberg rilland', 'meeden emmen']);
 const CABLES = [

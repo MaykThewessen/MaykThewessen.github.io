@@ -7,6 +7,7 @@ import { makeRandom } from '../assets/js/flow/math.js';
 import { SCENES as electronics } from '../assets/js/flow/scenes/electronics.js';
 import { SCENES as renewables } from '../assets/js/flow/scenes/field.js';
 import { SCENES as home } from '../assets/js/flow/scenes/index.js';
+import { REGIONAL } from '../assets/js/flow/scenes/network.js';
 
 const BUDGETS = [365 * 96, 365 * 48];
 const finite = (values) => values.every(Number.isFinite);
@@ -40,4 +41,11 @@ test('points with the same number stand in the same place in every scene', () =>
     assert.ok(Math.abs(points.pos[i * 4] - Math.floor(i / 60) / 60) < 0.1);
     assert.ok(Math.abs(points.pos[i * 4 + 1] - (i % 60) / 60) < 0.25);
   }
+});
+
+test('the regional line from Middenmeer goes to Oostzaan without crossing to Lelystad', () => {
+  const links = REGIONAL.map((line) => line.split(' ')).filter((ends) => ends.includes('middenmeer'));
+  const neighbours = links.flat();
+  assert.ok(neighbours.includes('oostzaan'));
+  assert.ok(!neighbours.includes('lelystad'));
 });
