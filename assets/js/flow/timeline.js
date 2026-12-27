@@ -7,11 +7,17 @@ import { clamp } from './math.js';
 const MORPH_START = 0.92;
 const MORPH_END = 0.06;
 
+// The main colour behind a scene, as red, green and blue from 0 to 1.
+function nightOf(element) {
+  const hex = getComputedStyle(element).getPropertyValue('--here').trim();
+  return [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) || 0) / 255);
+}
+
 export function measure(sections) {
   const top = window.scrollY;
   return sections.map((element) => {
     const box = element.getBoundingClientRect();
-    return { name: element.dataset.scene, top: box.top + top, bottom: box.bottom + top };
+    return { name: element.dataset.scene, top: box.top + top, bottom: box.bottom + top, night: nightOf(element) };
   });
 }
 

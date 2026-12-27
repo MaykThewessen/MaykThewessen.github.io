@@ -2,12 +2,13 @@
 // document, and moves a single set of points from scene to scene on scroll.
 
 import { Faces, Lines, Points } from './geometry.js';
+import { Film } from './film.js';
 import { bindAttribute, makeBuffer, makeProgram } from './gl.js';
 import { Labels } from './labels.js';
 import { clamp, lerp, lerp3, makeRandom, project, smooth, viewProjection } from './math.js';
 import {
-  QUIET_BLOCKS, faceFragment, faceVertex, glowFragment, glowVertex,
-  lineFragment, lineVertex, pointFragment, pointVertex,
+  QUIET_BLOCKS, faceFragment, faceVertex, glowFragment,
+  lineFragment, lineVertex, pointFragment, pointVertex, screenVertex,
 } from './shaders.js';
 import { locate, measure } from './timeline.js';
 
@@ -70,7 +71,7 @@ export class Flow {
     this.running = false;
     this.abort = new AbortController();
 
-    this.gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    this.gl = canvas.getContext('webgl2', { antialias: false, depth: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!this.gl) throw new Error('WebGL2 is not available');
     this.setUpPrograms();
     this.labels = new Labels(canvas.parentElement);
@@ -86,7 +87,8 @@ export class Flow {
     this.pointProgram = makeProgram(gl, pointVertex, pointFragment);
     this.lineProgram = makeProgram(gl, lineVertex, lineFragment);
     this.faceProgram = makeProgram(gl, faceVertex, faceFragment);
-    this.glowProgram = makeProgram(gl, glowVertex, glowFragment);
+    this.glowProgram = makeProgram(gl, screenVertex, glowFragment);
+    this.film = new Film(gl);
     this.pointArray = gl.createVertexArray();
     this.emptyArray = gl.createVertexArray();
     gl.enable(gl.BLEND);
@@ -118,6 +120,7 @@ export class Flow {
     this.ratio = Math.min(best, Math.max(1, best * this.quality)); // never blurrier than one to one
     this.canvas.width = Math.round(this.width * this.ratio);
     this.canvas.height = Math.round(this.height * this.ratio);
+    this.film.resize(this.canvas.width, this.canvas.height);
     this.remeasure();
   }
 
@@ -254,7 +257,7 @@ export class Flow {
     }
   }
 
-  draw(a, b, { mix, localFrom, localTo }) {
+  draw(a, b, { from, to, mix, localFrom, localTo }) {
     const { gl, width, height } = this;
     const wide = !this.stacked.matches;
     const aspect = width / height;
@@ -278,6 +281,7 @@ export class Flow {
       ...this.pageUniforms(),
     };
 
+    this.film.begin();
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.depthMask(true);
     gl.clearColor(0, 0, 0, 0);
@@ -292,6 +296,7 @@ export class Flow {
     gl.depthMask(false);
     for (const pass of passes) this.drawLines(pass, shared, ignite);
     if (!(a.empty && b.empty)) this.drawPoints(a, b, mix, localFrom, localTo, shared, ignite);
+    this.film.end(lerp3(...[from, to].map((i) => this.stops[i].night), eased));
 
     const presence = { a: 1 - smooth(0, 0.35, mix), b: smooth(0.6, 1, mix) };
     this.labels.place([

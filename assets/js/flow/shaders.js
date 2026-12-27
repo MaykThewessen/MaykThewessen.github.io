@@ -450,7 +450,8 @@ void main() {
 
 // ---- glow: one wide light per scene, with noise against banding --------
 
-export const glowVertex = `#version 300 es
+// One triangle that covers the window.
+export const screenVertex = `#version 300 es
 void main() {
   vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4.0 - 1.0;
   gl_Position = vec4(p, 0.999, 1.0);
@@ -472,4 +473,18 @@ void main() {
   float day = daylight();
   color = vec4(mix(uGlowColor.rgb, HAZE, day) * a, a * day);
   color.rgb += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.001, g);
+}`;
+
+// ---- film: the finished picture, with coverage to match its light -------
+
+export const filmFragment = `#version 300 es
+precision highp float;
+uniform sampler2D uFilm;
+uniform vec3 uBehind;             // colour of the page behind the picture
+out vec4 color;
+void main() {
+  vec4 film = texelFetch(uFilm, ivec2(gl_FragCoord.xy), 0);
+  float cover = max(film.a, max(film.r, max(film.g, film.b)));
+  // What the extra coverage hides of the page comes back as colour.
+  color = vec4(min(film.rgb + uBehind * (cover - film.a), cover), cover);
 }`;
