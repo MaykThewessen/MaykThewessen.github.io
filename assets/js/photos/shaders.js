@@ -109,7 +109,9 @@ void main() {
   float shade = 1.0 + 0.5 * lift * (height / uRelief - 0.35);
   vec2 pixel = (gl_Position.xy / w * 0.5 + 0.5) * uViewport;
   float alpha = mix(uLoaded.x, uLoaded.y, m);
-  vColor = vec4(shaded(rgb * shade, pixel), alpha);
+  // No brighter than white: a soft border would hold more light than coverage,
+  // and Chrome drops such pixels on an HDR screen.
+  vColor = vec4(min(shaded(rgb * shade, pixel), 1.0), alpha);
 }`;
 
 export const reliefFragment = `#version 300 es
