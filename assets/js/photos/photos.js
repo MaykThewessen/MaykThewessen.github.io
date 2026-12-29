@@ -1,5 +1,6 @@
 // Draws the photographs of the page on one fixed canvas. The <img> elements
-// in the document are the source, so nothing is downloaded twice. Everything
+// in the document are the source: the browser picks the width that fits the
+// screen. The smallest width stands in while the sharp one comes in. Everything
 // follows the scroll position, and the loop sleeps while the page stands still.
 
 import { makeProgram } from '../flow/gl.js';
@@ -10,7 +11,9 @@ import { SHADES, flatFragment, flatVertex, reliefFragment, reliefVertex } from '
 const ROWS_WIDE = 200; // points from top to bottom
 const ROWS_NARROW = 230;
 const NARROW = '(max-width: 860px)';
-const MAX_RATIO = 1.75;
+const MAX_RATIO = 2;
+const MAX_PIXELS = 3840 * 2880; // the widest photographs hold no more
+const SETTLE_MS = 200; // after the window has changed size
 const FOLLOW_SECONDS = 0.13;
 const RELIEF = 0.55;
 const PUSH_IN = 0.1; // how much closer the camera comes while a photograph is read
@@ -31,6 +34,7 @@ export class Photos {
     this.images = this.sections.map((section) => section.querySelector('.photo img'));
     this.photos = this.images.map(() => null);
     this.asked = new Set();
+    this.latest = this.images.map(() => null); // the version asked for last, only that one counts
     this.narrow = window.matchMedia(NARROW);
     this.y = window.scrollY;
     this.abort = new AbortController();
@@ -47,9 +51,11 @@ export class Photos {
     this.blank = this.makeTexture(new ImageData(1, 1));
 
     const { signal } = this.abort;
+    // Fires again when the window changes and the browser picks another version.
+    this.images.forEach((image, i) => image?.addEventListener('load', () => this.show(i, image), { signal }));
     const wake = () => this.play();
     window.addEventListener('scroll', wake, { passive: true, signal });
-    window.addEventListener('resize', () => this.resize(), { signal });
+    window.addEventListener('resize', () => { this.resize(); this.chooseAgain(); }, { signal });
     document.addEventListener('visibilitychange', wake, { signal });
     this.observer = new ResizeObserver(() => this.remeasure());
     this.observer.observe(document.body);
@@ -69,24 +75,58 @@ export class Photos {
     return texture;
   }
 
-  // Fetches a photograph once, and then the one after it.
-  async load(index) {
+  // Asks for a photograph once. The one after it follows when this one is in.
+  load(index) {
     const image = this.images[index];
     if (!image || this.asked.has(image)) return;
     this.asked.add(image);
     image.loading = 'eager';
-    await image.decode();
-    if (this.stopped) return;
-    const [x, y] = getComputedStyle(image).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    this.photos[index] = { texture: this.makeTexture(image), aspect: image.naturalWidth / image.naturalHeight, focus: [x, 1 - y] };
+    // The smallest version stands in until the sharp one is ready to draw.
+    const standIn = new Image();
+    standIn.onload = () => this.show(index, standIn);
+    standIn.src = image.parentElement.querySelector('source').srcset.split(' ')[0];
+    if (image.complete && image.naturalWidth) this.show(index, image);
+  }
+
+  async show(index, image) {
+    const sharp = image === this.images[index];
+    const source = image.currentSrc;
+    if (sharp ? this.latest[index] === source : this.photos[index]) return;
+    if (sharp) this.latest[index] = source;
+    const pixels = await this.decode(image);
+    if (this.stopped || (sharp ? this.latest[index] !== source : this.photos[index])) return;
+    const [x, y] = getComputedStyle(this.images[index]).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    if (this.photos[index]) this.gl.deleteTexture(this.photos[index].texture);
+    this.photos[index] = { texture: this.makeTexture(pixels), aspect: image.naturalWidth / image.naturalHeight, focus: [x, 1 - y] };
+    pixels.close?.();
     this.play();
-    this.load(index + 1);
+    if (sharp) this.load(index + 1);
+  }
+
+  // Decodes away from the page, so that scrolling goes on meanwhile. The file
+  // comes from the cache. When it is not there any more, the element will do.
+  async decode(image) {
+    try {
+      const file = await (await fetch(image.currentSrc, { cache: 'force-cache' })).blob();
+      return await createImageBitmap(file, { imageOrientation: 'flipY' });
+    } catch {
+      await image.decode();
+      return image;
+    }
+  }
+
+  // Safari only looks for a wider version when it is asked to.
+  chooseAgain() {
+    clearTimeout(this.choosing);
+    this.choosing = setTimeout(() => {
+      for (const version of document.querySelectorAll('.photo > *')) version.sizes = version.sizes;
+    }, SETTLE_MS);
   }
 
   resize() {
     this.width = window.innerWidth;
     this.height = this.canvas.clientHeight;
-    this.ratio = Math.min(window.devicePixelRatio || 1, MAX_RATIO);
+    this.ratio = Math.min(window.devicePixelRatio || 1, MAX_RATIO, Math.sqrt(MAX_PIXELS / (this.width * this.height)));
     this.canvas.width = Math.round(this.width * this.ratio);
     this.canvas.height = Math.round(this.height * this.ratio);
     this.remeasure();

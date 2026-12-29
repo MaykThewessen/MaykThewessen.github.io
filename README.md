@@ -21,7 +21,7 @@ Pages to serve files as they are instead of running Jekyll.
 | `assets/js/dayahead/` | The real day-ahead prices on the homepage |
 | `assets/js/photos/` | The photo page: photographs that fall apart into points |
 | `assets/img/scenes/` | Stills of every scene |
-| `assets/img/photos/` | The photographs, in two widths, as AVIF and WebP |
+| `assets/img/photos/` | The photographs in every width a screen may need, as AVIF and WebP, made by `tools/make_photos.sh` |
 | `assets/img/photography/` | One preview per series, from the Treehouse gallery |
 | `assets/img/share/` | 1200 x 630 pictures for shared links |
 | `sitemap.xml`, `robots.txt` | Search engine files |
@@ -69,7 +69,10 @@ while you scroll.
   `start.js` with a function that imports the scenes.
 
 The photo page has its own small module. It draws the photographs that are on
-the page already, and sleeps while nobody scrolls. Shade for the text falls in
+the page already, and sleeps while nobody scrolls. The browser picks the width
+that fits the screen, up to 3840 pixels, and the smallest one stands in until
+that has arrived. `tools/make_photos.sh` makes the widths from an original and
+prints the `srcset`. The barge on the Maas still waits for its original. Shade for the text falls in
 from one edge of the photograph. A section with the class `pale` gets dark text
 and a light haze instead.
 
