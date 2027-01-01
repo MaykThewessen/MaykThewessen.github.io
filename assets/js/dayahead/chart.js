@@ -143,7 +143,8 @@ class DayView {
   setSlider(i) {
     const { slider } = this.parts;
     slider.value = i;
-    slider.setAttribute('aria-valuetext', `${spanOf(this.day, i)}, ${money(this.day.quarters[i].price)} EUR/MWh`);
+    const { price } = this.day.quarters[i];
+    slider.setAttribute('aria-valuetext', `${spanOf(this.day, i)}, ${money(price)}${price === null ? '' : ' EUR/MWh'}`);
   }
 
   select(i) {
@@ -198,7 +199,7 @@ function fillSection(section, views, series, now) {
   section.querySelector('.price-tables').replaceChildren(...days.filter(({ summary }) => summary).map(tableOf));
 }
 
-// Moves along with the clock, and asks for tomorrow again while it is missing.
+// Moves along with the clock, and asks again until all three days are complete.
 export function startDayAhead(section, showState) {
   const views = Array.from({ length: 3 }, () => new DayView(section.querySelector('template')));
   section.querySelector('.price-days').append(...views.map(({ root }) => root));
@@ -207,7 +208,7 @@ export function startDayAhead(section, showState) {
 
   async function refresh() {
     if (document.hidden) return;
-    const complete = series && splitDays(series, Date.now())[2].summary;
+    const complete = series && splitDays(series, Date.now()).every(({ summary }) => summary?.missing === 0);
     if (!complete) series = await loadSeries(Date.now()).catch(() => series);
     if (series) fillSection(section, views, series, Date.now());
     showState(series ? 'ready' : 'failed');

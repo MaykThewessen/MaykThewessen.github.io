@@ -95,3 +95,14 @@ test('loading joins the weeks, and one failed file fails the whole', async () =>
   globalThis.fetch = async (url) => ({ ok: !url.endsWith(`${second}.json`), status: 503, json: async () => files[url.split('/').at(-1)] });
   await assert.rejects(loadSeries(at('2026-12-27T12:00Z')), /503/);
 });
+
+test('invalid prices stay missing and do not spoil the daily figures or the scale', () => {
+  const start = at('2026-12-25T23:00Z');
+  const series = ['', '0', 0, -20].map((price, i) => [start + i * QUARTER, price]);
+  const days = splitDays(series, start);
+  const { quarters, summary } = days[1];
+  assert.deepEqual(quarters.slice(0, 4).map(({ price }) => price), [null, null, 0, -20]);
+  assert.equal(summary.missing, 94);
+  assert.equal(summary.average, -10);
+  assert.ok(scaleFor(days).ticks.includes(0));
+});

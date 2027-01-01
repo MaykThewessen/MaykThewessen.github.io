@@ -36,7 +36,8 @@ function dayOf(name, date, priceAt) {
   const [from, to] = [midnight(date), midnight(shiftDate(date, 1))];
   const quarters = Array.from({ length: (to - from) / QUARTER }, (_, i) => {
     const start = from + i * QUARTER;
-    return { start, price: priceAt.get(start) ?? null };
+    const price = priceAt.get(start);
+    return { start, price: Number.isFinite(price) ? price : null };
   });
   return { name, date, quarters, summary: summarise(quarters) };
 }
